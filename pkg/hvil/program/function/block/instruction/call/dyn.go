@@ -22,8 +22,8 @@ import (
 type Dyn struct {
 	tool.Node[Dyn]
 	names.NameResolution[struct {
-		Current *function.Function
-		Block   *block.Block
+		Current *function.Function `json:"-"`
+		Block   *block.Block       `json:"-"`
 	}]
 	typecheck.TypeCheck[struct {
 		Signature *types.Function

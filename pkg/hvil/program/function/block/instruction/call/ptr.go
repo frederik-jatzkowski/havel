@@ -17,7 +17,7 @@ import (
 type Ptr struct {
 	tool.Node[Ptr]
 	names.NameResolution[struct {
-		Target *function.Function
+		Target *function.Function `json:"-"`
 	}]
 	registeralloc.RegisterAllocation[struct {
 		Result architecture.Register

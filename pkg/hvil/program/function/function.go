@@ -20,7 +20,7 @@ import (
 type Function struct {
 	tool.Node[Function]
 	names.NameResolution[struct {
-		Entry  Block
+		Entry  Block `json:"-"`
 		Blocks scope.Scope[Block]
 		Vars   scope.Scope[instruction.VarDecl]
 	}]

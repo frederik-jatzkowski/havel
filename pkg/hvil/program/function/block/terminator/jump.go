@@ -17,8 +17,8 @@ type Jump struct {
 	tool.Node[Jump]
 	names.NameResolution[struct {
 		IsMain   bool
-		Target   function.Block
-		Function *function.Function
+		Target   function.Block     `json:"-"`
+		Function *function.Function `json:"-"`
 	}]
 
 	Target string `parser:"'goto':Keyword @Ident"`

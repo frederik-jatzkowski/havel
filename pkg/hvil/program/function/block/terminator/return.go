@@ -19,7 +19,7 @@ type Return struct {
 	tool.Node[Return]
 	names.NameResolution[struct {
 		IsMain   bool
-		Function *function.Function
+		Function *function.Function `json:"-"`
 	}]
 	registeralloc.RegisterAllocation[struct {
 		Temp architecture.Register

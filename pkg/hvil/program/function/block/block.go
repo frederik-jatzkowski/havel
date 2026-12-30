@@ -23,7 +23,7 @@ type Block struct {
 	tool.Node[Block]
 	names.NameResolution[struct {
 		Regs     scope.Scope[*instruction.RegWrite]
-		Function *function.Function
+		Function *function.Function `json:"-"`
 	}]
 	statistics.Statistics[struct {
 		BlockID            statistics.BlockID
@@ -31,7 +31,7 @@ type Block struct {
 		LastInstructionID  statistics.InstructionID
 	}]
 	address.Resolution[struct {
-		SpillAddressMap map[*instruction.RegWrite]uint16
+		SpillAddressMap map[*instruction.RegWrite]uint16 `json:"-"`
 	}]
 
 	Name         string                    `parser:"'block':Keyword @Ident '{'"`

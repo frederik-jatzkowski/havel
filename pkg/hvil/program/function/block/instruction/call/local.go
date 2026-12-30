@@ -22,9 +22,9 @@ import (
 type Local struct {
 	tool.Node[Local]
 	names.NameResolution[struct {
-		Current *function.Function
-		Block   *block.Block
-		Called  *function.Function
+		Current *function.Function `json:"-"`
+		Block   *block.Block       `json:"-"`
+		Called  *function.Function `json:"-"`
 	}]
 	typecheck.TypeCheck[struct {
 		Signature *types.Function

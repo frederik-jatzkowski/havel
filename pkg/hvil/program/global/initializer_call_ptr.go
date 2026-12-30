@@ -14,7 +14,7 @@ import (
 type InitializerCallPtr struct {
 	tool.Node[InitializerCallPtr]
 	names.NameResolution[struct {
-		Function *function.Function
+		Function *function.Function `json:"-"`
 	}]
 
 	Name string `parser:"'call' '.' 'ptr' '(' @Ident ')'"`

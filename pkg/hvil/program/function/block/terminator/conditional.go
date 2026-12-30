@@ -20,7 +20,7 @@ type Conditional struct {
 	tool.Node[Conditional]
 	names.NameResolution[struct {
 		IsMain     bool
-		Then, Else function.Block
+		Then, Else function.Block `json:"-"`
 	}]
 
 	Condition instruction.MemoryRead `parser:"'if':Keyword @@"`
