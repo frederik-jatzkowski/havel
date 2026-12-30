@@ -28,3 +28,5 @@ go.work
 
 # Generated files
 *_enum.go
+# Lean build artifacts
+/.lake/
