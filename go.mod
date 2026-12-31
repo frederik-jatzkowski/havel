@@ -4,8 +4,8 @@ go 1.27.1
 
 require (
 	github.com/alecthomas/participle/v2 v2.1.1
-	github.com/frederik-jatzkowski/go-lean v0.0.0-20261221202803-444179bff6e3
-	github.com/frederik-jatzkowski/gosetta v0.0.0-20261227205032-2eed6e2948cd
+	github.com/frederik-jatzkowski/go-lean v0.0.0-20261231211719-b43a82d5603d
+	github.com/frederik-jatzkowski/gosetta v0.0.0-20261231211636-96411310b537
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.11.1
 )

@@ -40,7 +40,7 @@ The assembler is built with [Gosetta](https://github.com/frederik-jatzkowski/gos
 - There is no verification with Lean yet, but helpers should stay close to the Go subset of go-lean.
 - To find the pass that breaks a program, use `havel asm inspect`. `--trace` shows what every pass did, with one self-contained line per node. For example, `--trace | grep "@3:"` follows line 3 of the source through all passes. `--step 7` shows the full result of a step, `--step 7 --diff` its changes, and `--serve` a web page. Every new compiler gets such a command.
 - If Gosetta cannot express something cleanly, propose a change to Gosetta instead of building a workaround.
-- Havel needs unpublished versions of Gosetta and go-lean. Clone all three repositories into one directory with a `go.work` file that lists them.
+- To change Gosetta or go-lean together with Havel, clone all three repositories into one directory with a `go.work` file that lists them.
 
 ## Current direction
 
