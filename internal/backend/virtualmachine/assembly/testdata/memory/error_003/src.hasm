@@ -1,0 +1,4 @@
+.code
+  stack_ptr r3 65536
+  lit8 r2 0
+  exit r2

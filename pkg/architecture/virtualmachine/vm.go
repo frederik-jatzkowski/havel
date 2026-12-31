@@ -3,7 +3,6 @@ package virtualmachine
 import (
 	"fmt"
 	"io"
-	"os"
 	"unsafe"
 
 	"github.com/alecthomas/participle/v2/lexer"
@@ -64,15 +63,16 @@ func (vm *VM) Execute(p *bytecode.P) (err error) {
 
 	vm.heap.data = [][]byte{make([]byte, len(p.StaticData)), make([]byte, uint64(vm.stackSize))}
 	vm.heap.free = nil
+	vm.heap.used = 0
 
 	copy(vm.heap.data[0], p.StaticData)
 
 	defer func() {
 		r := recover()
 		if r != nil {
-			out := io.MultiWriter(vm.stdout, os.Stderr)
+			out := io.MultiWriter(vm.stdout, vm.stderr)
 
-			if int(*vm.pc) < len(p.Positions) {
+			if *vm.pc >= 0 && *vm.pc < int64(len(p.Positions)) {
 				vm.stackTrace = append(vm.stackTrace, p.Positions[*vm.pc])
 			}
 
@@ -83,6 +83,8 @@ func (vm *VM) Execute(p *bytecode.P) (err error) {
 
 			if e, ok := r.(error); ok {
 				err = e
+			} else {
+				err = fmt.Errorf("%v", r)
 			}
 		}
 	}()
@@ -92,6 +94,11 @@ func (vm *VM) Execute(p *bytecode.P) (err error) {
 	}
 
 	return err
+}
+
+// ExitCode returns the operand of the exit instruction that ended the last program.
+func (vm *VM) ExitCode() int {
+	return vm.exitCode
 }
 
 func (vm *VM) execI(p *bytecode.P) {
@@ -578,7 +585,7 @@ func (vm *VM) execOPCopy(p *bytecode.P, i bytecode.I) {
 	source := NewFatPtrFromUint64(vm.registers[r2])
 	size := vm.registers[r3]
 
-	vm.heap.Copy(dest, source, uint32(size))
+	vm.heap.Copy(dest, source, size)
 
 	*vm.pc++
 }

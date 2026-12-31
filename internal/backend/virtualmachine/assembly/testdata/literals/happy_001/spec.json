@@ -1,0 +1,15 @@
+{
+  "compiler": {
+    "errors": []
+  },
+  "execution": {
+    "stdout_lines": [
+      "register content: 255",
+      "register content: 513",
+      "register content: 65535",
+      "register content: 4294967295",
+      "register content: 18446744073709551615"
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "compiler": {
+    "errors": []
+  },
+  "execution": {
+    "stdout_lines": [
+      "content: 44",
+      "content: 100",
+      "content: 20000",
+      "content: 2",
+      "content: 0",
+      "content: 0",
+      "content: 0",
+      "content: 200"
+    ],
+    "errors": []
+  }
+}

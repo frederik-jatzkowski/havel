@@ -1,0 +1,15 @@
+{
+  "compiler": {
+    "errors": []
+  },
+  "execution": {
+    "stdout_lines": [
+      "src.hasm:12:3 register content: 1",
+      "src.hasm:15:3 register content: 515",
+      "src.hasm:18:3 register content: 4",
+      "src.hasm:21:3 register content: 18446744073709551615",
+      "src.hasm:24:3 register content: 15"
+    ],
+    "errors": []
+  }
+}

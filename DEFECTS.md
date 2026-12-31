@@ -4,7 +4,7 @@ This file lists where the implementation departs from the specifications:
 
 - [HVIL](pkg/hvil/SPEC.md)
 - [Bytecode VM](pkg/architecture/virtualmachine/SPEC.md)
-- [Assembly](pkg/architecture/virtualmachine/assembly/SPEC.md)
+- [Assembly](internal/backend/virtualmachine/assembly/SPEC.md)
 
 An entry should be removed when the defect is fixed.
 
@@ -48,7 +48,9 @@ An entry should be removed when the defect is fixed.
 | HVIL-17 | A spill address above 65535 is a compile error | The compiler panics | `block/block.go` |
 | HVIL-18 | Errors state their position | Missing for path errors in `mem.element_ptr` and for numbers that do not fit in 64 bits; given twice for redeclared functions, blocks, parameters and locals | various |
 
-## Assembler
+## Old assembler
+
+These defects are in `pkg/architecture/virtualmachine/assembly`, which only the HVIL compiler still uses. The assembler in `internal/backend/virtualmachine/assembly` does not have them.
 
 | ID | Specified | Actual | Location |
 | --- | --- | --- | --- |
@@ -59,17 +61,6 @@ An entry should be removed when the defect is fixed.
 | ASM-5 | A frame size above 65535 is an error | It is truncated to 16 bits | `i_call.go` |
 | ASM-6 | An invalid literal size is an error | Panics in code; emits zeros in static data | `i_lit.go`, `s_lit.go` |
 | ASM-7 | A literal value too large for its size is an error | It is truncated | `i_lit.go`, `s_lit.go` |
-
-## Virtual machine
-
-| ID | Specified | Actual | Location |
-| --- | --- | --- | --- |
-| VM-1 | Every fault returns an error from `Execute` | An unknown opcode is reported, but `Execute` returns `nil` | `vm.go` |
-| VM-2 | `free` faults for handles 0 and 1 | It releases the static data or the stack, and later accesses fault | `heap.go` |
-| VM-3 | `copy` uses all 64 bits of the size | Only the low 32 bits are used | `vm.go` |
-| VM-4 | Fault reports go to the configured `stderr` | They go to the standard error of the process | `vm.go` |
-| VM-5 | `exit` sets the exit code | The code is stored but cannot be read by callers | `vm.go` |
-| VM-6 | An allocation that cannot be satisfied is a fault | It can terminate the whole process if the host runs out of memory | `heap.go` |
 
 ## Tests
 

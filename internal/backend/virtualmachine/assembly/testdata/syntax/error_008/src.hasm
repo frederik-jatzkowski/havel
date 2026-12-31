@@ -1,0 +1,4 @@
+.code
+  free r1
+  lit8 r2 0
+  exit r2

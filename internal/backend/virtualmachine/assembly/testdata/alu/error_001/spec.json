@@ -1,0 +1,13 @@
+{
+  "compiler": {
+    "errors": []
+  },
+  "execution": {
+    "stdout_lines": [],
+    "errors": [
+      {
+        "contains": "src.hasm:3:3: division by zero"
+      }
+    ]
+  }
+}

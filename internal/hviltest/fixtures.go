@@ -1,3 +1,4 @@
+// Package hviltest runs directories of test programs with their expected errors and output.
 package hviltest
 
 import (
@@ -15,12 +16,13 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/frederik-jatzkowski/havel/pkg/architecture/virtualmachine"
-	"github.com/frederik-jatzkowski/havel/pkg/architecture/virtualmachine/assembly"
+	"github.com/frederik-jatzkowski/havel/pkg/architecture/virtualmachine/bytecode"
 )
 
-type Compile func(string, io.Reader) (*assembly.P, error, error)
+type Compile func(path string, source []byte) (*bytecode.P, error)
 
-func Run(t *testing.T, root string, compile Compile) {
+// Run tests each directory below root that contains the given source file.
+func Run(t *testing.T, root, file string, compile Compile) {
 	t.Helper()
 	type ExpectedError struct {
 		Contains string `json:"contains"`
@@ -43,7 +45,7 @@ func Run(t *testing.T, root string, compile Compile) {
 			return nil
 		}
 
-		srcPath := filepath.Join(path, "src.hvil")
+		srcPath := filepath.Join(path, file)
 		src, err := os.ReadFile(srcPath)
 		if err != nil {
 			if errors.Is(err, os.ErrNotExist) {
@@ -67,7 +69,7 @@ func Run(t *testing.T, root string, compile Compile) {
 
 				t.Log("Source:\n" + string(src))
 
-				asm, err, emissionErr := compile(srcPath, bytes.NewReader(src))
+				byteCode, err := compile(srcPath, src)
 
 				for _, expectedErr := range expectedOutput.Compiler.Errors {
 					assert.ErrorContains(t, err, expectedErr.Contains)
@@ -81,13 +83,6 @@ func Run(t *testing.T, root string, compile Compile) {
 					t.Logf("found errors:\n%s", err)
 					return
 				}
-
-				require.NoError(t, emissionErr)
-
-				t.Log("Assembly:\n" + asm.String())
-
-				byteCode, err := asm.Assemble()
-				require.NoError(t, err)
 
 				t.Log("Bytecode:\n" + byteCode.String())
 

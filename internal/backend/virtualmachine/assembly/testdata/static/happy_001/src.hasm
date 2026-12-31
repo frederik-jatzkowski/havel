@@ -1,0 +1,27 @@
+// Labels and numbers of every size. The label is defined later.
+.static
+  1 (1 byte)
+  0x0203 (2 byte)
+  0b100 (4 byte)
+  18446744073709551615 (8 byte)
+  &end
+
+.code
+  static_ptr r2 0
+  load_8 r3 r2
+  debug_dump r3
+  static_ptr r2 1
+  load_16 r3 r2
+  debug_dump r3
+  static_ptr r2 3
+  load_32 r3 r2
+  debug_dump r3
+  static_ptr r2 7
+  load_64 r3 r2
+  debug_dump r3
+  static_ptr r2 15
+  load_64 r3 r2
+  debug_dump r3
+end:
+  lit8 r2 0
+  exit r2

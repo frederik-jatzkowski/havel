@@ -1,0 +1,13 @@
+.code
+  jump_to_label main.start
+load_64: // may have the name of an instruction
+byte:
+  lit8 r3 1
+  debug_dump r3
+  jump_to_label end
+main.start:
+  lit8 r4 1
+  jump_to_label_if r4 byte
+end:
+  lit8 r2 0
+  exit r2

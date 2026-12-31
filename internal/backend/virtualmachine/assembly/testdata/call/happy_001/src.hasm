@@ -1,0 +1,18 @@
+.code
+  debug_stack_push
+  lit8 r3 42
+  stack_ptr r4 48 // argument in the new frame of 32 bytes
+  store_8 r4 r3
+  load_label r31 callee
+  call r31 32
+  stack_ptr r31 8
+  load_64 sp r31
+  debug_stack_pop
+  lit8 r2 0
+  exit r2
+callee:
+  stack_ptr r5 16
+  load_8 r5 r5
+  debug_dump r5
+  stack_ptr r31 0
+  load_64 pc r31

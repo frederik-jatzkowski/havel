@@ -1,0 +1,13 @@
+.code
+  lit8 r3 255
+  debug_dump r3
+  lit16 r3 513
+  debug_dump r3
+  lit16 r3 65535
+  debug_dump r3
+  lit32 r3 4294967295
+  debug_dump r3
+  lit64 r3 18446744073709551615
+  debug_dump r3
+  lit8 r2 0
+  exit r2

@@ -1,0 +1,4 @@
+.code
+  jump_to_label x
+  lit8 r2 0
+  exit r2

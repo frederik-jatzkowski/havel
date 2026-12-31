@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "contains": "src.hasm:2:3: checks: invalid size of 3 byte"
+      }
+    ]
+  }
+}

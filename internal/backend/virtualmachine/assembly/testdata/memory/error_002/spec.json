@@ -1,0 +1,13 @@
+{
+  "compiler": {
+    "errors": []
+  },
+  "execution": {
+    "stdout_lines": [],
+    "errors": [
+      {
+        "contains": "invalid free"
+      }
+    ]
+  }
+}

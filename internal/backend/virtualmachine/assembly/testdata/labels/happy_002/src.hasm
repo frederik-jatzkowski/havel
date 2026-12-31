@@ -1,0 +1,8 @@
+.code
+  lit8 r3 2
+  jump_to_label_if r3 wrong // only the lowest bit counts
+  debug_dump r3
+  lit8 r2 0
+  exit r2
+wrong:
+  exit r3

@@ -1,0 +1,4 @@
+.code
+  debug_stack_push r2
+  lit8 r2 0
+  exit r2

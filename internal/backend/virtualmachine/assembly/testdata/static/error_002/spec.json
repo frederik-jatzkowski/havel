@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "contains": "src.hasm:2:3: checks: value 256 does not fit in 1 byte"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+.code
+  stack_ptr r3 0
+  free r3
+  lit8 r2 0
+  exit r2

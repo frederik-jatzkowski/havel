@@ -1,0 +1,5 @@
+.code
+a:
+  lit8 r2 0
+a:
+  exit r2

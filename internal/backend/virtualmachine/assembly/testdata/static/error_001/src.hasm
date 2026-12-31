@@ -1,0 +1,5 @@
+.static
+  3 (3 byte)
+.code
+  lit8 r2 0
+  exit r2

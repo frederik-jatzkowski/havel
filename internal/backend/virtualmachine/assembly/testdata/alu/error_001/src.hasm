@@ -1,0 +1,5 @@
+.code
+  lit8 r3 0
+  alu_div_u8 r4 r3 r3
+  lit8 r2 0
+  exit r2

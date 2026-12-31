@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "contains": "value 65536 does not fit in 2 byte"
+      }
+    ]
+  }
+}

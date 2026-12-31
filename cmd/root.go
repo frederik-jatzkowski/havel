@@ -12,6 +12,7 @@ func Execute() {
 		Use: "havel",
 	}
 
+	cmd.AddCommand(NewAsmCmd())
 	cmd.AddCommand(NewHvilCmd())
 
 	if err := cmd.Execute(); err != nil {

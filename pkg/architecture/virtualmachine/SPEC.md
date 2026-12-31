@@ -4,7 +4,7 @@ The Havel virtual machine (VM) is a register machine that executes bytecode prog
 
 Related documents:
 
-- [Assembly specification](assembly/SPEC.md): the symbolic form from which bytecode is produced
+- [Assembly specification](../../../internal/backend/virtualmachine/assembly/SPEC.md): the symbolic form from which bytecode is produced
 - [HVIL specification](../../hvil/SPEC.md): the language compiled to this VM
 - [Defects](../../../DEFECTS.md): places where the implementation departs from these specifications
 
@@ -199,7 +199,7 @@ These three always use all 64 bits, and comparisons are unsigned. Narrower value
 | 43, 44, 45, 46 | `load_8`, `load_16`, `load_32`, `load_64` | `RR` | `a := M_n[b]` |
 | 47 | `copy` | `RRR` | Copies `c` bytes from pointer `b` to pointer `a` |
 
-- **`alloc`** reuses the most recently released handle, or takes the next unused one if there is none. A stale pointer can therefore refer to a newer allocation. Allocations of size 0 are valid.
+- **`alloc`** reuses the most recently released handle, or takes the next unused one if there is none. A stale pointer can therefore refer to a newer allocation. Allocations of size 0 are valid. All live heap allocations together may use at most 1 GiB, where each one counts with its size plus 64 bytes.
 - **`free`** ignores the offset of the pointer. It faults if the handle does not refer to a live heap allocation. This includes handles 0 and 1.
 - **`copy`** behaves as if the whole source were read before anything is written, so the regions may overlap. Both regions must be valid for all `c` bytes.
 
@@ -209,6 +209,7 @@ These three always use all 64 bits, and comparisons are unsigned. Narrower value
 | --- | --- |
 | `virtualmachine.New(stackSize, stdin, stdout, stderr)` | Creates a VM with a stack of `stackSize` bytes |
 | `(*VM).Execute(p)` | Runs a program from the start state; returns an error if it faults |
+| `(*VM).ExitCode()` | The exit code of the last program |
 | `bytecode.P` | A program: `Instructions`, `StaticData`, `Positions` |
 | `bytecode.I`, `bytecode.OP`, `bytecode.R` | Instruction word, opcode and register number |
 

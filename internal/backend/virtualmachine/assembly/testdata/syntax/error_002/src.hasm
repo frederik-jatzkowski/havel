@@ -1,0 +1,4 @@
+.code
+  jump_relative r2
+  lit8 r2 0
+  exit r2

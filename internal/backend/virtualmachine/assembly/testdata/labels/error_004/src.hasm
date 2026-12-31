@@ -1,0 +1,4 @@
+.code
+  load_label r3 x
+  lit8 r2 0
+  exit r2

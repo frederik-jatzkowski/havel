@@ -1,0 +1,4 @@
+.code
+  copy r2 r3 r4 r5
+  lit8 r2 0
+  exit r2

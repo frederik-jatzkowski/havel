@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "contains": "src.hasm:2:3: checks: offset 65536 is out of range"
+      }
+    ]
+  }
+}

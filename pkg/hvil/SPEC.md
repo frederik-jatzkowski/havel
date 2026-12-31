@@ -6,7 +6,7 @@ This document defines the correct behavior of HVIL programs and of the compiler 
 Related documents:
 
 - [Bytecode VM specification](../architecture/virtualmachine/SPEC.md): the machine that executes compiled programs
-- [Assembly specification](../architecture/virtualmachine/assembly/SPEC.md): the output of the compiler
+- [Assembly specification](../../internal/backend/virtualmachine/assembly/SPEC.md): the output of the compiler
 - [Defects](../../DEFECTS.md): places where the implementation departs from these specifications
 
 ## Contents
@@ -458,7 +458,7 @@ Each call uses a frame with this layout, relative to the stack pointer:
 | then | Locals, in order, packed |
 | then | Save area for registers, shared by all blocks |
 
-The caller writes the arguments directly into the new frame and saves the registers it still needs. Function pointers are instruction addresses in the bytecode, not `ref`s into memory. The full calling sequence is in the [assembly specification](../architecture/virtualmachine/assembly/SPEC.md#7-conventions).
+The caller writes the arguments directly into the new frame and saves the registers it still needs. Function pointers are instruction addresses in the bytecode, not `ref`s into memory. The full calling sequence is in the [assembly specification](../../internal/backend/virtualmachine/assembly/SPEC.md#7-conventions).
 
 ### 10.4 Runtime errors
 

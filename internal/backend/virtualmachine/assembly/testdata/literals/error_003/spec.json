@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "contains": "value 4294967296 does not fit in 4 byte"
+      }
+    ]
+  }
+}

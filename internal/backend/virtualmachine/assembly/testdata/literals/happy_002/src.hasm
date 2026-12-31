@@ -1,0 +1,9 @@
+.code
+  lit8 r3 010 // not octal
+  debug_dump r3
+  lit8 r3 0b101
+  debug_dump r3
+  lit8 r3 0xff
+  debug_dump r3
+  lit8 r2 0
+  exit r2

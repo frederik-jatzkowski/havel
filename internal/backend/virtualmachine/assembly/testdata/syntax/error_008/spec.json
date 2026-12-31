@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "contains": "src.hasm:2:8: instructions: unknown register r1"
+      }
+    ]
+  }
+}

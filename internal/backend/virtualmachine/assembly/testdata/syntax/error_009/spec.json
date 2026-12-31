@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "contains": "src.hasm:2:3: instructions: wrong operands for free"
+      }
+    ]
+  }
+}

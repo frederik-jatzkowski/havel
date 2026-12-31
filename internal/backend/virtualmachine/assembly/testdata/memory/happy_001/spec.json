@@ -1,0 +1,12 @@
+{
+  "compiler": {
+    "errors": []
+  },
+  "execution": {
+    "stdout_lines": [
+      "content: 84281096",
+      "content: 16"
+    ],
+    "errors": []
+  }
+}

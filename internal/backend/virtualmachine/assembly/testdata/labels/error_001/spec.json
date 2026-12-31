@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "contains": "src.hasm:4:1: labels: duplicate declaration \"a\""
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+.code
+  exit
+  lit8 r2 0
+  exit r2

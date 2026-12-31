@@ -1,0 +1,5 @@
+.code
+  static_ptr r3 0
+  load_8 r4 r3
+  lit8 r2 0
+  exit r2

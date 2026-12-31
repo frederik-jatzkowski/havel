@@ -1,0 +1,12 @@
+
+// comment
+
+   	
+.code // comment
+
+// comment
+
+  lit8 r2 0 // comment
+ // comment
+
+  exit r2 // no line break at the end

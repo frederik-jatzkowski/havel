@@ -1,0 +1,11 @@
+{
+  "compiler": {
+    "errors": []
+  },
+  "execution": {
+    "stdout_lines": [
+      "src.hasm:16:3 register content: 42"
+    ],
+    "errors": []
+  }
+}
