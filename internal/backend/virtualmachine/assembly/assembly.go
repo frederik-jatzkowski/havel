@@ -4,11 +4,13 @@ package assembly
 import (
 	"github.com/alecthomas/participle/v2/lexer"
 	"github.com/frederik-jatzkowski/go-lean/pkg/lean"
+	"github.com/frederik-jatzkowski/gosetta/pkg/inspect"
 
 	"github.com/frederik-jatzkowski/havel/internal/backend/virtualmachine/assembly/ast"
 	"github.com/frederik-jatzkowski/havel/internal/backend/virtualmachine/assembly/core"
 	"github.com/frederik-jatzkowski/havel/internal/backend/virtualmachine/assembly/core/image"
 	"github.com/frederik-jatzkowski/havel/internal/backend/virtualmachine/assembly/text"
+	textinspect "github.com/frederik-jatzkowski/havel/internal/backend/virtualmachine/assembly/text/inspect"
 	"github.com/frederik-jatzkowski/havel/internal/build"
 	"github.com/frederik-jatzkowski/havel/pkg/architecture/virtualmachine/bytecode"
 )
@@ -18,6 +20,11 @@ import (
 // Assemble assembles the text of a file. The path is only used for positions.
 func Assemble(path string, content []byte) (*bytecode.P, error) {
 	return finish(text.Run(build.Settings{}, lean.ByteArrayFromBytes(content)), build.NewSource(path, content))
+}
+
+// Inspect assembles like Assemble and passes the result of every pass to observe.
+func Inspect(path string, content []byte, observe inspect.Observer) (*bytecode.P, error) {
+	return finish(textinspect.Run(build.Settings{}, lean.ByteArrayFromBytes(content), observe), build.NewSource(path, content))
 }
 
 // AssembleAST assembles a program that a compiler produced. Its spans refer to the given source.

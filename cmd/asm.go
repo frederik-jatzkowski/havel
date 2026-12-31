@@ -8,6 +8,7 @@ func NewAsmCmd() *cobra.Command {
 		Short: "Contains all commands for working with Havel assembly.",
 	}
 
+	cmd.AddCommand(NewAsmInspectCmd())
 	cmd.AddCommand(NewAsmRunCmd())
 
 	return cmd
