@@ -25,8 +25,8 @@ github.com/frankban/quicktest v1.14.6 h1:7Xjx+VpznH+oBnejlPUj8oUpdxnVs4f8XU8WnHk
 github.com/frankban/quicktest v1.14.6/go.mod h1:4ptaffx2x8+WTWXmUCuVU6aPUX1/Mz7zb5vbUoiM6w0=
 github.com/frederik-jatzkowski/go-lean v0.0.0-20261231211719-b43a82d5603d h1:ISkLBJz0hjHEf+T2OtEQDJJNjn9s9znlBorsOoZwvbM=
 github.com/frederik-jatzkowski/go-lean v0.0.0-20261231211719-b43a82d5603d/go.mod h1:T0xYwgAtCn+zcWS6PRsv/EkbxBeh6lA/Qv0zeu2bSQY=
-github.com/frederik-jatzkowski/gosetta v0.0.0-20261231211636-96411310b537 h1:l6wlRXmJE6+DT4U2cJPm8FmBgqVE4fw4ZzT76a0zoBQ=
-github.com/frederik-jatzkowski/gosetta v0.0.0-20261231211636-96411310b537/go.mod h1:kH6qsZzwQPvC/NZEW5Zg9E10mMmtCs8NeF8rcOaLf4A=
+github.com/frederik-jatzkowski/gosetta v0.0.0-20270101081145-33455ebd95a4 h1:Q4h0wRrWym7UOcOsMYzKO3fc1QqxlFbmRE1SNL2EG24=
+github.com/frederik-jatzkowski/gosetta v0.0.0-20270101081145-33455ebd95a4/go.mod h1:kH6qsZzwQPvC/NZEW5Zg9E10mMmtCs8NeF8rcOaLf4A=
 github.com/golang/mock v1.6.0 h1:ErTB+efbowRARo13NNdxyJji2egdxLGQhRaY+DUumQc=
 github.com/golang/mock v1.6.0/go.mod h1:p6yTPP+5HYm5mzsMV8JkE6ZKdX+/wYM6Hr+LicevLPs=
 github.com/google/go-cmp v0.6.0 h1:ofyhxvXcZhMsU5ulbFiLKl/XBFqE1GSq7atu8tAmTRI=
