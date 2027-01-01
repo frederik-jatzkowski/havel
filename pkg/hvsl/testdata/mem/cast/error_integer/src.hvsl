@@ -1,0 +1,4 @@
+func main() {
+    let x u64;
+    mem.cast(x, u8);
+}

@@ -1,0 +1,9 @@
+func main() {
+    debug.dump(alu.sub(alu.add(call.local.trace(literal.uint(1, 8)), call.local.trace(literal.uint(2, 8))), alu.sub(call.local.trace(literal.uint(3, 8)), call.local.trace(literal.uint(4, 8)))));
+}
+
+func trace(n u8) -> u8 {
+    debug.dump(n);
+
+    return n;
+}

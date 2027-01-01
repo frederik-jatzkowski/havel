@@ -1,0 +1,15 @@
+func main() {
+    mem.store(call.local.address(), call.local.trace(literal.uint(2, 8)));
+}
+
+func address() -> *u8 {
+    debug.dump(literal.uint(1, 8));
+
+    return mem.alloc(u8);
+}
+
+func trace(n u8) -> u8 {
+    debug.dump(n);
+
+    return n;
+}

@@ -1,0 +1,12 @@
+{
+  "execution": {
+    "stdout_lines": [
+      "src.hvsl:3:11 register content: 1"
+    ],
+    "errors": [
+      {
+        "contains": "division by zero"
+      }
+    ]
+  }
+}

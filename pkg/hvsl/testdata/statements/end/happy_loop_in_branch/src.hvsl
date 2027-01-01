@@ -1,0 +1,12 @@
+func main() {
+    debug.dump(call.local.f(literal.false));
+}
+
+func f(b bool) -> bool {
+    if b {
+        for literal.true; {
+        }
+    } else {
+        return literal.true;
+    }
+}

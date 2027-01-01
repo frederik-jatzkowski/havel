@@ -1,0 +1,4 @@
+func main() {
+    if literal.uint(1, 8) {
+    }
+}

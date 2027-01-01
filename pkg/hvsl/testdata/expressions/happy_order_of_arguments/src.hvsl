@@ -1,0 +1,12 @@
+func main() {
+    call.local.f(call.local.trace(literal.uint(1, 8)), call.local.trace(literal.uint(2, 8)), call.local.trace(literal.uint(3, 8)));
+}
+
+func f(a u8, b u8, c u8) {
+}
+
+func trace(n u8) -> u8 {
+    debug.dump(n);
+
+    return n;
+}

@@ -1,0 +1,17 @@
+func main() {
+    let a u8;
+    mem.store(mem.ptr(a), literal.uint(255, 8));
+    let b u16;
+    mem.store(mem.ptr(b), literal.uint(65535, 16));
+    let c u32;
+    mem.store(mem.ptr(c), literal.uint(4294967295, 32));
+    let d u64;
+    mem.store(mem.ptr(d), literal.uint(18446744073709551615, 64));
+    let e bool;
+    mem.store(mem.ptr(e), literal.true);
+    debug.dump(mem.load(mem.ptr(a)));
+    debug.dump(mem.load(mem.ptr(b)));
+    debug.dump(mem.load(mem.ptr(c)));
+    debug.dump(mem.load(mem.ptr(d)));
+    debug.dump(mem.load(mem.ptr(e)));
+}

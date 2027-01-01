@@ -1,0 +1,16 @@
+func main() {
+    let a A;
+    let b B;
+    mem.store(mem.gep(mem.ptr(a).x), literal.uint(1, 8));
+    mem.store(mem.gep(mem.ptr(b).x), literal.uint(2, 16));
+    debug.dump(mem.load(mem.gep(mem.ptr(a).x)));
+    debug.dump(mem.load(mem.gep(mem.ptr(b).x)));
+}
+
+type A struct {
+    x u8
+}
+
+type B struct {
+    x u16
+}

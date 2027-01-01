@@ -1,0 +1,7 @@
+func main() {
+    debug.dump(literal.uint(0, 8));
+    debug.dump(literal.uint(255, 8));
+    debug.dump(literal.uint(65535, 16));
+    debug.dump(literal.uint(4294967295, 32));
+    debug.dump(literal.uint(18446744073709551615, 64));
+}

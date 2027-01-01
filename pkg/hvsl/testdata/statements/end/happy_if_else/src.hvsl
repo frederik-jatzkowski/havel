@@ -1,0 +1,15 @@
+func main() {
+    debug.dump(call.local.f(literal.uint(0, 8)));
+    debug.dump(call.local.f(literal.uint(1, 8)));
+    debug.dump(call.local.f(literal.uint(2, 8)));
+}
+
+func f(n u8) -> u8 {
+    if alu.eq(n, literal.uint(0, 8)) {
+        return literal.uint(1, 8);
+    } else if alu.eq(n, literal.uint(1, 8)) {
+        return literal.uint(2, 8);
+    } else {
+        return literal.uint(3, 8);
+    }
+}

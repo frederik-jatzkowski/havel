@@ -1,0 +1,1 @@
+func main(){let x u8;mem.store(mem.ptr(x),literal.uint(5,8));if alu.eq(x,literal.uint(5,8)){debug.dump(x);}}

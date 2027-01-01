@@ -1,0 +1,3 @@
+func main() {
+    alu.mod(literal.true, literal.true);
+}

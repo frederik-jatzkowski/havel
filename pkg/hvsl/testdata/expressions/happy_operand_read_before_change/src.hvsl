@@ -1,0 +1,12 @@
+func main() {
+    let x u8;
+    mem.store(mem.ptr(x), literal.uint(1, 8));
+    debug.dump(alu.add(x, call.local.set(mem.ptr(x))));
+    debug.dump(x);
+}
+
+func set(p *u8) -> u8 {
+    mem.store(p, literal.uint(10, 8));
+
+    return literal.uint(10, 8);
+}

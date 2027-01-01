@@ -1,0 +1,3 @@
+func main() {
+    debug.dump(literal.int(1, 8));
+}

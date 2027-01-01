@@ -1,0 +1,4 @@
+func main() {
+    mem.free(mem.alloc(u64, literal.uint(0, 64)));
+    debug.dump(literal.true);
+}

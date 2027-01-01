@@ -1,0 +1,16 @@
+func main() {
+    let s S;
+    mem.store(mem.gep(mem.ptr(s).y), literal.uint(1, 16));
+    call.local.f(s);
+    debug.dump(mem.load(mem.gep(mem.ptr(s).y)));
+}
+
+type S struct {
+    x u8,
+    y u16
+}
+
+func f(s S) {
+    mem.store(mem.gep(mem.ptr(s).y), literal.uint(9, 16));
+    debug.dump(mem.load(mem.gep(mem.ptr(s).y)));
+}

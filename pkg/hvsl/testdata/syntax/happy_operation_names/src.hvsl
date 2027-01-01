@@ -1,0 +1,11 @@
+func main() {
+    let load u8;
+    let local u8;
+    mem.store(mem.ptr(load), literal.uint(2, 8));
+    mem.store(mem.ptr(local), literal.uint(4, 8));
+    debug.dump(call.local.add(load, local));
+}
+
+func add(ptr u8, true u8) -> u8 {
+    return alu.add(ptr, true);
+}

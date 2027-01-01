@@ -1,0 +1,18 @@
+type Outer struct {
+    inner Inner,
+    link *Inner
+}
+
+type Inner struct {
+    number u16
+}
+
+func main() {
+    let o Outer;
+    mem.store(mem.gep(mem.ptr(o).inner.number), literal.uint(1, 16));
+    mem.store(mem.gep(mem.ptr(o).link), mem.alloc(Inner));
+    mem.store(mem.gep(mem.load(mem.gep(mem.ptr(o).link)).number), literal.uint(2, 16));
+
+    debug.dump(mem.load(mem.gep(mem.ptr(o).inner.number)));
+    debug.dump(mem.load(mem.gep(mem.load(mem.gep(mem.ptr(o).link)).number)));
+}

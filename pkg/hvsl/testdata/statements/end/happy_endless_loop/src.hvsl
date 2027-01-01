@@ -1,0 +1,11 @@
+func main() {
+    debug.dump(call.local.next_multiple(literal.uint(10, 64), literal.uint(7, 64)));
+}
+
+func next_multiple(n u64, factor u64) -> u64 {
+    for literal.true; mem.store(mem.ptr(n), alu.add(n, literal.uint(1, 64))) {
+        if alu.eq(alu.mod(n, factor), literal.uint(0, 64)) {
+            return n;
+        }
+    }
+}

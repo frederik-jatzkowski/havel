@@ -1,0 +1,7 @@
+func main() {
+    if literal.true {
+    } else {
+    }
+
+    debug.dump(literal.true);
+}

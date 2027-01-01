@@ -1,0 +1,7 @@
+func main() {
+    debug.dump(call.local.id(literal.true, ));
+}
+
+func id(b bool) -> bool {
+    return b;
+}

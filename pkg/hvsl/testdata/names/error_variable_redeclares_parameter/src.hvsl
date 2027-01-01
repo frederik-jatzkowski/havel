@@ -1,0 +1,6 @@
+func main() {
+}
+
+func f(x u8) {
+    let x u8;
+}

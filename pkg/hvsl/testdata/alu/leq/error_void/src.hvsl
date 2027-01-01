@@ -1,0 +1,3 @@
+func main() {
+    alu.leq(call.local.main(), call.local.main());
+}

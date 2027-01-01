@@ -1,0 +1,4 @@
+func main() {
+    debug.dump(literal.true);
+    mem.alloc(u8, literal.uint(0x10000000000, 64));
+}

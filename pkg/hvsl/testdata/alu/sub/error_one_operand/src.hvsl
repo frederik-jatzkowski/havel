@@ -1,0 +1,3 @@
+func main() {
+    alu.sub(literal.uint(1, 8));
+}

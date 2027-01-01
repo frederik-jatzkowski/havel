@@ -1,0 +1,3 @@
+func main() {
+    alu.add(literal.uint(1, 8));
+}

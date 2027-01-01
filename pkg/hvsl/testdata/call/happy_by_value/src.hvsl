@@ -1,0 +1,11 @@
+func main() {
+    let x u8;
+    mem.store(mem.ptr(x), literal.uint(1, 8));
+    call.local.f(x);
+    debug.dump(x);
+}
+
+func f(x u8) {
+    mem.store(mem.ptr(x), literal.uint(9, 8));
+    debug.dump(x);
+}

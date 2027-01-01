@@ -1,0 +1,20 @@
+func main() {
+    debug.dump(call.local.is_even(literal.uint(10, 8)));
+    debug.dump(call.local.is_even(literal.uint(7, 8)));
+}
+
+func is_even(n u8) -> bool {
+    if alu.eq(n, literal.uint(0, 8)) {
+        return literal.true;
+    }
+
+    return call.local.is_odd(alu.sub(n, literal.uint(1, 8)));
+}
+
+func is_odd(n u8) -> bool {
+    if alu.eq(n, literal.uint(0, 8)) {
+        return literal.false;
+    }
+
+    return call.local.is_even(alu.sub(n, literal.uint(1, 8)));
+}

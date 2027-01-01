@@ -1,0 +1,3 @@
+func main() {
+    mem.alloc(literal.uint(8, 64));
+}

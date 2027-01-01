@@ -1,0 +1,8 @@
+func main() {
+    let n u64;
+    let p *u8;
+    mem.store(mem.ptr(n), literal.uint(5, 64));
+    mem.store(mem.ptr(p), mem.alloc(u8, alu.add(n, literal.uint(1, 64))));
+    mem.store(mem.gep(p[n]), literal.uint(9, 8));
+    debug.dump(mem.load(mem.gep(p[literal.uint(5, 64)])));
+}

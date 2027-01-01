@@ -1,0 +1,13 @@
+func main() {
+    if literal.true {
+        let x u8;
+        mem.store(mem.ptr(x), literal.uint(1, 8));
+        debug.dump(x);
+    }
+
+    if literal.true {
+        let x u16;
+        mem.store(mem.ptr(x), literal.uint(2, 16));
+        debug.dump(x);
+    }
+}

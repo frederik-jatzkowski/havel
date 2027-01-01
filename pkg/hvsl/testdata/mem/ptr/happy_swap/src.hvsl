@@ -1,0 +1,16 @@
+func main() {
+    let a u8;
+    let b u8;
+    mem.store(mem.ptr(a), literal.uint(1, 8));
+    mem.store(mem.ptr(b), literal.uint(2, 8));
+    call.local.swap(mem.ptr(a), mem.ptr(b));
+    debug.dump(a);
+    debug.dump(b);
+}
+
+func swap(a *u8, b *u8) {
+    let old u8;
+    mem.store(mem.ptr(old), mem.load(a));
+    mem.store(a, mem.load(b));
+    mem.store(b, old);
+}

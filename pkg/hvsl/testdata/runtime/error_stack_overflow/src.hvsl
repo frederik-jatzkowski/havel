@@ -1,0 +1,8 @@
+func main() {
+    debug.dump(literal.true);
+    call.local.f(literal.uint(0, 64));
+}
+
+func f(n u64) {
+    call.local.f(alu.add(n, literal.uint(1, 64)));
+}

@@ -1,0 +1,15 @@
+func main() {
+    if call.local.test(literal.uint(1, 8), literal.false) {
+        debug.dump(literal.uint(10, 8));
+    } else if call.local.test(literal.uint(2, 8), literal.true) {
+        debug.dump(literal.uint(20, 8));
+    } else if call.local.test(literal.uint(3, 8), literal.true) {
+        debug.dump(literal.uint(30, 8));
+    }
+}
+
+func test(number u8, result bool) -> bool {
+    debug.dump(number);
+
+    return result;
+}

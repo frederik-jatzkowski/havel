@@ -1,0 +1,5 @@
+func main() {
+    for literal.false; debug.dump(x) {
+        let x u8;
+    }
+}

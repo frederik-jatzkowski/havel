@@ -1,0 +1,14 @@
+func main() {
+    call.local.f();
+}
+
+func f() {
+    for literal.true; {
+        for literal.true; {
+            debug.dump(literal.uint(2, 8));
+            debug.dump(literal.uint(3, 8));
+
+            return;
+        }
+    }
+}

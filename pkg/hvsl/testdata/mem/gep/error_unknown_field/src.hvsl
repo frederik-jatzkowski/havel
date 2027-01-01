@@ -1,0 +1,9 @@
+func main() {
+    let n Node;
+    mem.gep(mem.ptr(n).missing);
+}
+
+type Node struct {
+    value u16,
+    next *Node
+}

@@ -1,0 +1,7 @@
+func main() {
+    for literal.false; debug.dump(literal.uint(1, 8)) {
+        debug.dump(literal.uint(2, 8));
+    }
+
+    debug.dump(literal.uint(5, 8));
+}

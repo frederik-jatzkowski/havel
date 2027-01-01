@@ -1,0 +1,15 @@
+func main() {
+    let o Outer;
+    mem.gep(mem.ptr(o).inner.first);
+}
+
+type Outer struct {
+    first u8,
+    inner Inner,
+    last u8
+}
+
+type Inner struct {
+    x u16,
+    y u32
+}

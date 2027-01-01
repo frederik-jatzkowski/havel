@@ -1,0 +1,3 @@
+func main() {
+    mem.gep(mem.alloc(u8)[literal.uint(0, 32)]);
+}

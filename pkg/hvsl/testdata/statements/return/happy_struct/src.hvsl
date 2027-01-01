@@ -1,0 +1,19 @@
+func main() {
+    let p Pair;
+    mem.store(mem.ptr(p), call.local.pair(literal.uint(1, 8), literal.uint(2, 64)));
+    debug.dump(mem.load(mem.gep(mem.ptr(p).left)));
+    debug.dump(mem.load(mem.gep(mem.ptr(p).right)));
+}
+
+type Pair struct {
+    left u8,
+    right u64
+}
+
+func pair(left u8, right u64) -> Pair {
+    let p Pair;
+    mem.store(mem.gep(mem.ptr(p).left), left);
+    mem.store(mem.gep(mem.ptr(p).right), right);
+
+    return p;
+}

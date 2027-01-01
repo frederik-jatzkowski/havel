@@ -1,0 +1,10 @@
+func main() {
+    let row **u8;
+    mem.store(mem.ptr(row), mem.alloc(*u8, literal.uint(2, 64)));
+    mem.store(mem.gep(row[literal.uint(0, 64)]), mem.alloc(u8));
+    mem.store(mem.gep(row[literal.uint(1, 64)]), mem.alloc(u8));
+    mem.store(mem.load(mem.gep(row[literal.uint(0, 64)])), literal.uint(1, 8));
+    mem.store(mem.load(mem.gep(row[literal.uint(1, 64)])), literal.uint(2, 8));
+    debug.dump(mem.load(mem.load(mem.gep(row[literal.uint(0, 64)]))));
+    debug.dump(mem.load(mem.load(mem.gep(row[literal.uint(1, 64)]))));
+}

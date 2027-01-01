@@ -1,0 +1,9 @@
+func main() {
+    let x u8;
+    let p *u8;
+    mem.store(mem.ptr(p), mem.ptr(x));
+    let raw *u64;
+    mem.store(mem.ptr(raw), mem.cast(mem.ptr(p), u64));
+    mem.store(mem.load(mem.cast(raw, *u8)), literal.uint(6, 8));
+    debug.dump(x);
+}

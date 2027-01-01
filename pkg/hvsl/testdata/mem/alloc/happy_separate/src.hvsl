@@ -1,0 +1,10 @@
+func main() {
+    let p *u8;
+    let q *u8;
+    mem.store(mem.ptr(p), mem.alloc(u8));
+    mem.store(mem.ptr(q), mem.alloc(u8));
+    mem.store(p, literal.uint(1, 8));
+    mem.store(q, literal.uint(2, 8));
+    debug.dump(mem.load(p));
+    debug.dump(mem.load(q));
+}

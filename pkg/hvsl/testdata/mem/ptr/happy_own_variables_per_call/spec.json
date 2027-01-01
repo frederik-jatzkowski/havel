@@ -1,0 +1,12 @@
+{
+  "execution": {
+    "stdout_lines": [
+      "src.hvsl:8:11 register content: 3",
+      "src.hvsl:8:11 register content: 2",
+      "src.hvsl:8:11 register content: 1",
+      "src.hvsl:14:11 register content: 1",
+      "src.hvsl:14:11 register content: 2",
+      "src.hvsl:14:11 register content: 3"
+    ]
+  }
+}

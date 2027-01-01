@@ -1,0 +1,4 @@
+func main() {
+    debug.dump(literal.true);
+    debug.dump(literal.false);
+}

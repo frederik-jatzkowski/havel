@@ -1,0 +1,15 @@
+func main() {
+    let x u8;
+    x;
+    literal.true;
+    alu.add(x, literal.uint(1, 8));
+    mem.load(mem.ptr(x));
+    call.local.f();
+    debug.dump(literal.uint(5, 8));
+}
+
+func f() -> u8 {
+    debug.dump(literal.true);
+
+    return literal.uint(2, 8);
+}

@@ -1,0 +1,15 @@
+func main() {
+    debug.dump(literal.uint(1, 8));
+    call.local.f(literal.true);
+    debug.dump(literal.uint(2, 8));
+    return;
+    debug.dump(literal.uint(3, 8));
+}
+
+func f(stop bool) {
+    if stop {
+        return;
+    }
+
+    debug.dump(stop);
+}

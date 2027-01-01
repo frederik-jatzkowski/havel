@@ -1,0 +1,3 @@
+func main() {
+    debug.dump(literal.uint(1, 24));
+}

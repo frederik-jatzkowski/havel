@@ -1,0 +1,7 @@
+func main() {
+    debug.dump(call.local.inc(call.local.inc(literal.uint(5, 8))));
+}
+
+func inc(n u8) -> u8 {
+    return alu.add(n, literal.uint(1, 8));
+}

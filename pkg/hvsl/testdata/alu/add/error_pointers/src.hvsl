@@ -1,0 +1,4 @@
+func main() {
+    let p *u8;
+    alu.add(p, p);
+}

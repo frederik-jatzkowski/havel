@@ -1,0 +1,7 @@
+func main() {
+    if literal.true {
+        let x u8;
+    } else {
+        debug.dump(x);
+    }
+}

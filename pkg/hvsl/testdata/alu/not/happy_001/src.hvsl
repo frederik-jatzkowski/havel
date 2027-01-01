@@ -1,0 +1,5 @@
+func main() {
+    debug.dump(alu.not(literal.true));
+    debug.dump(alu.not(literal.false));
+    debug.dump(alu.not(alu.not(literal.true)));
+}

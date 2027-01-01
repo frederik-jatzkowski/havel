@@ -1,0 +1,20 @@
+func main() {
+    let a A;
+    let b B;
+    mem.store(mem.gep(mem.ptr(a).value), literal.uint(1, 8));
+    mem.store(mem.gep(mem.ptr(b).value), literal.uint(2, 8));
+    mem.store(mem.gep(mem.ptr(a).other), mem.ptr(b));
+    mem.store(mem.gep(mem.ptr(b).other), mem.ptr(a));
+    debug.dump(mem.load(mem.gep(mem.load(mem.gep(mem.load(mem.gep(mem.ptr(a).other)).other)).value)));
+    debug.dump(mem.load(mem.gep(mem.load(mem.gep(mem.ptr(a).other)).value)));
+}
+
+type A struct {
+    value u8,
+    other *B
+}
+
+type B struct {
+    other *A,
+    value u8
+}

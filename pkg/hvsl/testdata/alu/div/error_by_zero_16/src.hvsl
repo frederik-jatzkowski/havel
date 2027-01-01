@@ -1,0 +1,5 @@
+func main() {
+    let zero u16;
+    debug.dump(literal.true);
+    alu.div(literal.uint(1, 16), zero);
+}

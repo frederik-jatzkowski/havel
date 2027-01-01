@@ -1,0 +1,49 @@
+func main() {
+    let p *u32;
+    let n u64;
+    let i u64;
+    mem.store(mem.ptr(n), literal.uint(6, 64));
+    mem.store(mem.ptr(p), mem.alloc(u32, n));
+    mem.store(mem.gep(p[literal.uint(0, 64)]), literal.uint(5, 32));
+    mem.store(mem.gep(p[literal.uint(1, 64)]), literal.uint(2, 32));
+    mem.store(mem.gep(p[literal.uint(2, 64)]), literal.uint(9, 32));
+    mem.store(mem.gep(p[literal.uint(3, 64)]), literal.uint(1, 32));
+    mem.store(mem.gep(p[literal.uint(4, 64)]), literal.uint(7, 32));
+    mem.store(mem.gep(p[literal.uint(5, 64)]), literal.uint(3, 32));
+    call.local.sort(p, n);
+
+    for alu.lt(i, n); mem.store(mem.ptr(i), alu.add(i, literal.uint(1, 64))) {
+        debug.dump(mem.load(mem.gep(p[i])));
+    }
+
+    mem.free(p);
+}
+
+// Insertion sort.
+func sort(p *u32, n u64) {
+    let i u64;
+    mem.store(mem.ptr(i), literal.uint(1, 64));
+
+    for alu.lt(i, n); mem.store(mem.ptr(i), alu.add(i, literal.uint(1, 64))) {
+        call.local.insert(p, i);
+    }
+}
+
+// Moves the element at position i to its place among the sorted ones before it.
+func insert(p *u32, i u64) {
+    for alu.gt(i, literal.uint(0, 64)); mem.store(mem.ptr(i), alu.sub(i, literal.uint(1, 64))) {
+        let left *u32;
+        let right *u32;
+        mem.store(mem.ptr(left), mem.gep(p[alu.sub(i, literal.uint(1, 64))]));
+        mem.store(mem.ptr(right), mem.gep(p[i]));
+
+        if alu.leq(mem.load(left), mem.load(right)) {
+            return;
+        }
+
+        let old u32;
+        mem.store(mem.ptr(old), mem.load(left));
+        mem.store(left, mem.load(right));
+        mem.store(right, old);
+    }
+}

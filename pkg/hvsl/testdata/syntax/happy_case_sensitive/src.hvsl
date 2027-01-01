@@ -1,0 +1,8 @@
+func main() {
+    let x u8;
+    let X u8;
+    mem.store(mem.ptr(x), literal.uint(1, 8));
+    mem.store(mem.ptr(X), literal.uint(2, 8));
+    debug.dump(x);
+    debug.dump(X);
+}

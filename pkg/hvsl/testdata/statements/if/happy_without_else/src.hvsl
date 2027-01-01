@@ -1,0 +1,11 @@
+func main() {
+    if literal.true {
+        debug.dump(literal.uint(1, 8));
+    }
+
+    if literal.false {
+        debug.dump(literal.uint(2, 8));
+    }
+
+    debug.dump(literal.uint(3, 8));
+}

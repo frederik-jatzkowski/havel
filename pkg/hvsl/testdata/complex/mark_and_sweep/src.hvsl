@@ -1,0 +1,116 @@
+// A garbage collector as the HV compiler could generate it. All state is passed as a parameter.
+type Header struct {
+    next *Header,
+    has_next bool,
+    marked bool
+}
+
+type Object struct {
+    header Header,
+    value u64,
+    has_child bool,
+    child *Object
+}
+
+type Heap struct {
+    first *Header,
+    has_first bool,
+    count u64
+}
+
+func main() {
+    let heap Heap;
+    let root *Object;
+
+    // The list 10 -> 20 -> 30 is reachable from root. Its end points back to its start.
+    mem.store(mem.ptr(root), call.local.new(mem.ptr(heap), literal.uint(10, 64)));
+    call.local.link(root, call.local.new(mem.ptr(heap), literal.uint(20, 64)));
+    call.local.link(mem.load(mem.gep(root.child)), call.local.new(mem.ptr(heap), literal.uint(30, 64)));
+    call.local.link(mem.load(mem.gep(mem.load(mem.gep(root.child)).child)), root);
+
+    // These two objects are garbage, although they point to each other.
+    if literal.true {
+        let a *Object;
+        let b *Object;
+        mem.store(mem.ptr(a), call.local.new(mem.ptr(heap), literal.uint(40, 64)));
+        mem.store(mem.ptr(b), call.local.new(mem.ptr(heap), literal.uint(50, 64)));
+        call.local.link(a, b);
+        call.local.link(b, a);
+    }
+
+    debug.dump(mem.load(mem.gep(mem.ptr(heap).count)));
+
+    call.local.mark(root);
+    call.local.sweep(mem.ptr(heap));
+    debug.dump(mem.load(mem.gep(mem.ptr(heap).count)));
+
+    let i u8;
+
+    for alu.lt(i, literal.uint(3, 8)); mem.store(mem.ptr(i), alu.add(i, literal.uint(1, 8))) {
+        debug.dump(mem.load(mem.gep(root.value)));
+        mem.store(mem.ptr(root), mem.load(mem.gep(root.child)));
+    }
+
+    // Nothing is marked now, so everything is freed.
+    call.local.sweep(mem.ptr(heap));
+    debug.dump(mem.load(mem.gep(mem.ptr(heap).count)));
+}
+
+func new(heap *Heap, value u64) -> *Object {
+    let object *Object;
+    mem.store(mem.ptr(object), mem.alloc(Object));
+    mem.store(mem.gep(object.value), value);
+
+    mem.store(mem.gep(object.header.next), mem.load(mem.gep(heap.first)));
+    mem.store(mem.gep(object.header.has_next), mem.load(mem.gep(heap.has_first)));
+    mem.store(mem.gep(heap.first), mem.cast(object, Header));
+    mem.store(mem.gep(heap.has_first), literal.true);
+    mem.store(mem.gep(heap.count), alu.add(mem.load(mem.gep(heap.count)), literal.uint(1, 64)));
+
+    return object;
+}
+
+func link(from *Object, to *Object) {
+    mem.store(mem.gep(from.child), to);
+    mem.store(mem.gep(from.has_child), literal.true);
+}
+
+func mark(object *Object) {
+    if mem.load(mem.gep(object.header.marked)) {
+        return;
+    }
+
+    mem.store(mem.gep(object.header.marked), literal.true);
+
+    if mem.load(mem.gep(object.has_child)) {
+        call.local.mark(mem.load(mem.gep(object.child)));
+    }
+}
+
+// Frees all objects that are not marked and removes the marks of the others.
+func sweep(heap *Heap) {
+    let current *Header;
+    let has_current bool;
+    mem.store(mem.ptr(current), mem.load(mem.gep(heap.first)));
+    mem.store(mem.ptr(has_current), mem.load(mem.gep(heap.has_first)));
+    mem.store(mem.gep(heap.has_first), literal.false);
+
+    for has_current; {
+        let header Header;
+        mem.store(mem.ptr(header), mem.load(current));
+
+        if mem.load(mem.gep(mem.ptr(header).marked)) {
+            mem.store(mem.gep(current.marked), literal.false);
+            mem.store(mem.gep(current.next), mem.load(mem.gep(heap.first)));
+            mem.store(mem.gep(current.has_next), mem.load(mem.gep(heap.has_first)));
+            mem.store(mem.gep(heap.first), current);
+            mem.store(mem.gep(heap.has_first), literal.true);
+        } else {
+            mem.free(current);
+            mem.store(mem.gep(heap.count), alu.sub(mem.load(mem.gep(heap.count)), literal.uint(1, 64)));
+        }
+
+        mem.store(mem.ptr(current), mem.load(mem.gep(mem.ptr(header).next)));
+        mem.store(mem.ptr(has_current), mem.load(mem.gep(mem.ptr(header).has_next)));
+    }
+}

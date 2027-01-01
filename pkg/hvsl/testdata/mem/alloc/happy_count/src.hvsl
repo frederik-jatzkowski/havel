@@ -1,0 +1,9 @@
+func main() {
+    let i u64;
+    let p *u32;
+    mem.store(mem.ptr(p), mem.alloc(u32, literal.uint(3, 64)));
+
+    for alu.lt(i, literal.uint(3, 64)); mem.store(mem.ptr(i), alu.add(i, literal.uint(1, 64))) {
+        debug.dump(mem.load(mem.gep(p[i])));
+    }
+}

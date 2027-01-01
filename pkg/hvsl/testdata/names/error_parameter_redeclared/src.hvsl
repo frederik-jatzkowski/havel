@@ -1,0 +1,5 @@
+func main() {
+}
+
+func f(x u8, x u8) {
+}

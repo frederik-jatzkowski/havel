@@ -1,0 +1,16 @@
+func main() {
+    let inner *Node;
+    let outer *Node;
+    mem.store(mem.ptr(inner), mem.alloc(Node));
+    mem.store(mem.ptr(outer), mem.alloc(Node));
+    mem.store(mem.gep(inner.value), literal.uint(8, 16));
+    mem.store(mem.gep(outer.next), inner);
+    mem.free(outer);
+    debug.dump(mem.load(mem.gep(inner.value)));
+    mem.free(inner);
+}
+
+type Node struct {
+    value u16,
+    next *Node
+}

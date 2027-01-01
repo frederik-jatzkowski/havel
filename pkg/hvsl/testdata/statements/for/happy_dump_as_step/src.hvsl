@@ -1,0 +1,9 @@
+func main() {
+    let go bool;
+    mem.store(mem.ptr(go), literal.true);
+
+    for go; debug.dump(go) {
+        debug.dump(literal.true);
+        mem.store(mem.ptr(go), literal.false);
+    }
+}

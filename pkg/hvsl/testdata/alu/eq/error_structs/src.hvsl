@@ -1,0 +1,8 @@
+func main() {
+    let s S;
+    alu.eq(s, s);
+}
+
+type S struct {
+    x u8
+}

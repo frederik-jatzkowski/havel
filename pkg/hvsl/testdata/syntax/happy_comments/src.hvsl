@@ -1,0 +1,7 @@
+func main() {
+    // a comment
+    debug.dump(literal.true); // behind a statement
+    // debug.dump(literal.false);
+    let x // between any two tokens
+        u8;
+}

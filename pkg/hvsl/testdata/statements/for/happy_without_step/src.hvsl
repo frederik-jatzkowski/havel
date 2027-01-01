@@ -1,0 +1,9 @@
+func main() {
+    let i u8;
+    mem.store(mem.ptr(i), literal.uint(2, 8));
+
+    for alu.gt(i, literal.uint(0, 8)); {
+        debug.dump(i);
+        mem.store(mem.ptr(i), alu.sub(i, literal.uint(1, 8)));
+    }
+}

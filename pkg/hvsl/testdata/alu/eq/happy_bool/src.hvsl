@@ -1,0 +1,5 @@
+func main() {
+    debug.dump(alu.eq(literal.true, literal.true));
+    debug.dump(alu.eq(literal.true, literal.false));
+    debug.dump(alu.eq(literal.false, literal.false));
+}

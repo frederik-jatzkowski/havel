@@ -1,0 +1,9 @@
+func main() {
+    let p *u64;
+    mem.store(mem.ptr(p), mem.alloc(u64));
+    mem.store(p, literal.uint(7, 64));
+    debug.dump(mem.load(p));
+    mem.free(p);
+    mem.store(mem.ptr(p), mem.alloc(u64));
+    debug.dump(mem.load(p));
+}

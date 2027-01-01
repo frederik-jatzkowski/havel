@@ -1,0 +1,13 @@
+func main() {
+    let x u64;
+    mem.store(mem.ptr(x), literal.uint(4, 64));
+    call.local.f(literal.uint(1, 8), literal.uint(2, 16), literal.uint(3, 32), x, literal.true);
+}
+
+func f(a u8, b u16, c u32, d u64, e bool) {
+    debug.dump(a);
+    debug.dump(b);
+    debug.dump(c);
+    debug.dump(d);
+    debug.dump(e);
+}

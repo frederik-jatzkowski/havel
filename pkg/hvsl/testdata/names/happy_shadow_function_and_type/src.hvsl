@@ -1,0 +1,14 @@
+func main() {
+    let f u8;
+    let S u8;
+    mem.store(mem.ptr(f), literal.uint(5, 8));
+    mem.store(mem.ptr(S), literal.uint(6, 8));
+    debug.dump(f);
+    debug.dump(S);
+}
+
+func f() {
+}
+
+type S struct {
+}

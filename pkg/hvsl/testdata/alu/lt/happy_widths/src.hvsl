@@ -1,0 +1,7 @@
+func main() {
+    debug.dump(alu.lt(literal.uint(1, 8), literal.uint(2, 8)));
+    debug.dump(alu.lt(literal.uint(2, 16), literal.uint(2, 16)));
+    debug.dump(alu.lt(literal.uint(3, 32), literal.uint(2, 32)));
+    debug.dump(alu.lt(literal.uint(0, 64), literal.uint(18446744073709551615, 64)));
+    debug.dump(alu.lt(literal.uint(128, 8), literal.uint(127, 8)));
+}

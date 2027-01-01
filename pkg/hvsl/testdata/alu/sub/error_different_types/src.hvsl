@@ -1,0 +1,5 @@
+func main() {
+    let a u8;
+    let b u16;
+    alu.sub(a, b);
+}

@@ -1,0 +1,13 @@
+func main() {
+    let a A;
+    let b B;
+    mem.store(mem.ptr(a), b);
+}
+
+type A struct {
+    x u8
+}
+
+type B struct {
+    x u8
+}

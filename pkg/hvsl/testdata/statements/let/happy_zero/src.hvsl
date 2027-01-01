@@ -1,0 +1,21 @@
+func main() {
+    let a u8;
+    let b u16;
+    let c u32;
+    let d u64;
+    let e bool;
+    let p *u8;
+    let s S;
+    debug.dump(a);
+    debug.dump(b);
+    debug.dump(c);
+    debug.dump(d);
+    debug.dump(e);
+    debug.dump(p);
+    debug.dump(mem.load(mem.gep(mem.ptr(s).y)));
+}
+
+type S struct {
+    x u8,
+    y u32
+}

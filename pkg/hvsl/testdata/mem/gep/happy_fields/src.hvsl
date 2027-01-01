@@ -1,0 +1,22 @@
+func main() {
+    let o Outer;
+    mem.store(mem.gep(mem.ptr(o).first), literal.uint(1, 8));
+    mem.store(mem.gep(mem.ptr(o).inner.x), literal.uint(2, 16));
+    mem.store(mem.gep(mem.ptr(o).inner.y), literal.uint(3, 32));
+    mem.store(mem.gep(mem.ptr(o).last), literal.uint(4, 8));
+    debug.dump(mem.load(mem.gep(mem.ptr(o).first)));
+    debug.dump(mem.load(mem.gep(mem.gep(mem.ptr(o).inner).x)));
+    debug.dump(mem.load(mem.gep(mem.ptr(o).inner.y)));
+    debug.dump(mem.load(mem.gep(mem.ptr(o).last)));
+}
+
+type Outer struct {
+    first u8,
+    inner Inner,
+    last u8
+}
+
+type Inner struct {
+    x u16,
+    y u32
+}

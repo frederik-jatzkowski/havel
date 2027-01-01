@@ -1,0 +1,5 @@
+func main() {
+    let p *u8;
+    let q *u16;
+    mem.store(mem.ptr(p), q);
+}

@@ -1,0 +1,20 @@
+func main() {
+    let p *Outer;
+    mem.store(mem.ptr(p), mem.alloc(Outer, literal.uint(3, 64)));
+    mem.store(mem.gep(p[literal.uint(1, 64)].inner.y), literal.uint(5, 32));
+    mem.store(mem.gep(p[literal.uint(2, 64)].first), literal.uint(6, 8));
+    debug.dump(mem.load(mem.gep(p[literal.uint(1, 64)].inner.y)));
+    debug.dump(mem.load(mem.gep(p[literal.uint(1, 64)].last)));
+    debug.dump(mem.load(mem.gep(p[literal.uint(2, 64)].first)));
+}
+
+type Outer struct {
+    first u8,
+    inner Inner,
+    last u8
+}
+
+type Inner struct {
+    x u16,
+    y u32
+}

@@ -1,0 +1,7 @@
+func main() {
+    let s S;
+    mem.free(s);
+}
+
+type S struct {
+}

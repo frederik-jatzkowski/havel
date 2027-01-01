@@ -1,0 +1,9 @@
+func main() {
+    let p *Node;
+    mem.gep(mem.ptr(p).value);
+}
+
+type Node struct {
+    value u16,
+    next *Node
+}

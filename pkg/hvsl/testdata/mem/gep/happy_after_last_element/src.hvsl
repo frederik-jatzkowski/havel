@@ -1,0 +1,6 @@
+func main() {
+    let x u32;
+    mem.gep(mem.ptr(x)[literal.uint(1, 64)]);
+    mem.gep(mem.alloc(u8, literal.uint(3, 64))[literal.uint(3, 64)]);
+    debug.dump(literal.true);
+}

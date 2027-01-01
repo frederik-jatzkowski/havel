@@ -1,0 +1,12 @@
+func main() {
+    let x u8;
+    mem.store(mem.ptr(x), literal.uint(1, 8));
+
+    if literal.true {
+        let x u64;
+        mem.store(mem.ptr(x), literal.uint(2, 64));
+        debug.dump(x);
+    }
+
+    debug.dump(x);
+}

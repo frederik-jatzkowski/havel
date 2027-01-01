@@ -1,0 +1,11 @@
+func main() {
+    let i u8;
+
+    for alu.lt(i, literal.uint(2, 8)); mem.store(mem.ptr(i), alu.add(i, literal.uint(1, 8))) {
+        let j u8;
+
+        for alu.lt(j, literal.uint(2, 8)); mem.store(mem.ptr(j), alu.add(j, literal.uint(1, 8))) {
+            debug.dump(alu.add(alu.mul(i, literal.uint(10, 8)), j));
+        }
+    }
+}

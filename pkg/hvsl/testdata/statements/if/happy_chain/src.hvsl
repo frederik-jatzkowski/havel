@@ -1,0 +1,18 @@
+func main() {
+    call.local.grade(literal.uint(5, 8));
+    call.local.grade(literal.uint(10, 8));
+    call.local.grade(literal.uint(29, 8));
+    call.local.grade(literal.uint(30, 8));
+}
+
+func grade(n u8) {
+    if alu.lt(n, literal.uint(10, 8)) {
+        debug.dump(literal.uint(1, 8));
+    } else if alu.lt(n, literal.uint(20, 8)) {
+        debug.dump(literal.uint(2, 8));
+    } else if alu.lt(n, literal.uint(30, 8)) {
+        debug.dump(literal.uint(3, 8));
+    } else {
+        debug.dump(literal.uint(4, 8));
+    }
+}

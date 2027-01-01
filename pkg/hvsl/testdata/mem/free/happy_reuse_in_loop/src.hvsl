@@ -1,0 +1,10 @@
+func main() {
+    let i u64;
+
+    // Without mem.free, this would need more than a gigabyte.
+    for alu.lt(i, literal.uint(200000, 64)); mem.store(mem.ptr(i), alu.add(i, literal.uint(1, 64))) {
+        mem.free(mem.alloc(u64, literal.uint(1000, 64)));
+    }
+
+    debug.dump(i);
+}

@@ -1,0 +1,7 @@
+func main() {
+    let p *u8;
+    mem.store(mem.ptr(p), mem.alloc(u8));
+    mem.store(p, literal.uint(3, 8));
+    debug.dump(mem.load(p));
+    mem.free(p);
+}

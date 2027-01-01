@@ -1,0 +1,14 @@
+func main() {
+    let a Pair;
+    let b Pair;
+    mem.store(mem.gep(mem.ptr(a).left), literal.uint(1, 8));
+    mem.store(mem.ptr(b), a);
+    mem.store(mem.gep(mem.ptr(b).left), literal.uint(2, 8));
+    debug.dump(mem.load(mem.gep(mem.ptr(a).left)));
+    debug.dump(mem.load(mem.gep(mem.ptr(b).left)));
+}
+
+type Pair struct {
+    left u8,
+    right u64
+}

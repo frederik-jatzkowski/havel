@@ -1,0 +1,6 @@
+func main() {
+    call.local.f(literal.uint(1, 8));
+}
+
+func f(a u8, b u16) {
+}

@@ -1,0 +1,7 @@
+func main() {
+    if call.local.f() {
+    }
+}
+
+func f() {
+}

@@ -1,0 +1,5 @@
+func main() {
+    debug.dump(literal.uint(0b1010, 8));
+    debug.dump(literal.uint(0xa, 16));
+    debug.dump(literal.uint(10, 32));
+}

@@ -1,0 +1,18 @@
+func main() {
+    let p *u8;
+    mem.store(mem.ptr(p), mem.alloc(u8, literal.uint(7, 64)));
+    mem.store(mem.gep(p[literal.uint(0, 64)]), literal.uint(1, 8));
+    mem.store(mem.gep(p[literal.uint(1, 64)]), literal.uint(2, 8));
+    mem.store(mem.gep(p[literal.uint(5, 64)]), literal.uint(3, 8));
+    let s *S;
+    mem.store(mem.ptr(s), mem.cast(p, S));
+    debug.dump(mem.load(mem.gep(s.a)));
+    debug.dump(mem.load(mem.gep(s.b)));
+    debug.dump(mem.load(mem.gep(s.c)));
+}
+
+type S struct {
+    a u8,
+    b u32,
+    c u16
+}

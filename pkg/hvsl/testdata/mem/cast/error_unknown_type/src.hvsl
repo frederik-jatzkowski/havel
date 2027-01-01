@@ -1,0 +1,3 @@
+func main() {
+    mem.cast(mem.alloc(u8), T);
+}

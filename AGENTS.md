@@ -40,7 +40,7 @@ Other locations:
 - `pkg/tool`: helpers shared by the compilers (syntax tree nodes, scopes, context)
 - `internal/backend/<target>`: everything that belongs to one target. The bytecode VM is the only target so far.
 - `internal/build`: settings, diagnostics and source spans that all Gosetta pipelines share
-- `internal/hviltest`: runner for the HVIL and assembly test fixtures
+- `internal/hviltest`: runner for the HVSL, HVIL and assembly test fixtures
 - `pkg/hvil`: the old HVIL compiler. Only HVSL and `havel hvil dump` still use it. Do not extend it or fix its defects.
 - `pkg/architecture/virtualmachine/assembly`: the old assembler, which only the old HVIL compiler uses. Do not extend it.
 
@@ -93,11 +93,17 @@ go run . hvil inspect <file.hvil>  # list the passes of the HVIL compiler and th
 go run . hvil dump <directory>     # write <file>.ast.json next to each .hvil file (old compiler)
 ```
 
-Some tests are known to fail. They are listed in `DEFECTS.md`, except for the HVSL compiler tests, which fail because HVIL generation is missing.
+Some tests are known to fail. They are listed in `DEFECTS.md`.
 
 ### HVIL fixtures
 
 Each directory in `pkg/hvil/testdata` with a `src.hvil` file is a test. Both HVIL compilers run it. Its `spec.json` lists the output lines and the expected errors. A compiler error consists of a `position` and a `message`, which must match exactly. If the old compiler words the error differently, `old_compiler` contains a part of its text. Names start with `happy_` or `error_`, followed by a number or a short description, except for complete programs. Add fixtures for every change in behavior. See the [guidelines for `alu` operations](pkg/hvil/testdata/alu/README.md).
+
+### HVSL fixtures
+
+The fixtures in `pkg/hvsl/testdata` have the same format, with a `src.hvsl` file. They follow the sections of the HVSL specification. Errors have only a `position`, because the specification doesn't define their wording. Fixtures must not contain undefined behavior.
+
+HVIL generation is missing, so valid programs are only checked and then reported as skipped. They run as soon as the test returns bytecode. `knownFailures` in `pkg/hvsl/compiler_test.go` lists the fixtures that fail because of a defect. Remove an entry when its defect is fixed.
 
 ### Assembly fixtures
 

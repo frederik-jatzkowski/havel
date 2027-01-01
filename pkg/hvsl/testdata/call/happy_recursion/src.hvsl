@@ -1,0 +1,11 @@
+func main() {
+    debug.dump(call.local.factorial(literal.uint(5, 64)));
+}
+
+func factorial(n u64) -> u64 {
+    if alu.eq(n, literal.uint(0, 64)) {
+        return literal.uint(1, 64);
+    }
+
+    return alu.mul(n, call.local.factorial(alu.sub(n, literal.uint(1, 64))));
+}

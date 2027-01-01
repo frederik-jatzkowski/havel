@@ -1,0 +1,15 @@
+func main() {
+    call.local.f(literal.uint(3, 8));
+}
+
+func f(n u8) {
+    let x u8;
+    mem.store(mem.ptr(x), n);
+    debug.dump(x);
+
+    if alu.gt(n, literal.uint(1, 8)) {
+        call.local.f(alu.sub(n, literal.uint(1, 8)));
+    }
+
+    debug.dump(x);
+}

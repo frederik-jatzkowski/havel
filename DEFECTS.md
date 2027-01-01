@@ -11,7 +11,7 @@ An entry should be removed when the defect is fixed.
 
 ## HVSL compiler
 
-These defects are in `pkg/hvsl`.
+These defects are in `pkg/hvsl`. The fixtures that fail because of them are listed in `pkg/hvsl/compiler_test.go`.
 
 | ID | Specified | Actual | Location |
 | --- | --- | --- | --- |
@@ -32,6 +32,8 @@ These defects are in `pkg/hvsl`.
 | HVSL-15 | A comment may end at the end of the file | It is a syntax error without a line break | `token/tokenizer.go` |
 | HVSL-16 | Errors state their position | Missing for numbers that are too big | `literal/uint.go` |
 | HVSL-17 | `mem.alloc` can take a number of elements, `mem.gep` can take an index, and `mem.free` and `mem.cast` exist | Not implemented. All four are syntax errors. | `mem`, `token/tokenizer.go` |
+| HVSL-18 | Errors about a name are reported at the name | An unknown field is reported at `gep`, and an unknown type after `*` at the `*` | `mem/gep.go`, `types/type_name.go` |
+| HVSL-19 | Syntax errors are reported at the first token that does not fit | The position can be too early, such as at the start of the statement | `pass/parser` |
 
 ## Old HVIL compiler
 
@@ -97,5 +99,3 @@ These defects are in `pkg/architecture/virtualmachine/assembly`, which only the 
 | --- | --- |
 | TEST-2 | The HVIL tokenizer test expects a `=>` token that is not part of the language |
 | TEST-3 | The tokenizer test in `pkg/hvsl` does not compile, because it imports an internal package of `pkg/hvil` |
-| TEST-4 | The HVSL fixture `complex/collatz` multiplies odd numbers by 3 without adding 1, so it never gets to 1 before the stack overflows. Its expected output belongs to a HVIL fixture that starts at 13 instead of 214. |
-| TEST-5 | In the HVSL fixture `complex/binary_tree`, `constructor_NodeOption_Some` sets `present` to `literal.false`, so the tree always looks empty. Its expected output is that of `complex/collatz`. |

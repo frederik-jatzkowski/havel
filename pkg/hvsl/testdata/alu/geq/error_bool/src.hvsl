@@ -1,0 +1,3 @@
+func main() {
+    alu.geq(literal.true, literal.true);
+}

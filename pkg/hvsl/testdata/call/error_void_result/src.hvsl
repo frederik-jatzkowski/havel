@@ -1,0 +1,7 @@
+func main() {
+    let x u8;
+    alu.add(x, call.local.f(x, literal.uint(1, 16)));
+}
+
+func f(a u8, b u16) {
+}

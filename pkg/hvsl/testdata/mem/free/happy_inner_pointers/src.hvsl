@@ -1,0 +1,14 @@
+func main() {
+    let s *S;
+    mem.store(mem.ptr(s), mem.alloc(S));
+    mem.free(mem.gep(s.y));
+    let p *u32;
+    mem.store(mem.ptr(p), mem.alloc(u32, literal.uint(4, 64)));
+    mem.free(mem.gep(p[literal.uint(2, 64)]));
+    debug.dump(literal.true);
+}
+
+type S struct {
+    x u8,
+    y u8
+}

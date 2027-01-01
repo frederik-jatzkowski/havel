@@ -495,7 +495,21 @@ Whoever generates HVSL is responsible for avoiding this.
 
 ## 11. Compilation
 
-The compiler lowers HVSL to the AST of HVIL, which is then checked and compiled like any HVIL program. Everything in this document is checked before that, so an error never refers to generated code. The compiler stops at the first error and states its position as `file:line:column`.
+The compiler lowers HVSL to the AST of HVIL, which is then checked and compiled like any HVIL program. Everything in this document is checked before that, so an error never refers to generated code. The compiler stops at the first error and states its position as `file:line:column`:
+
+| Error | Position |
+| --- | --- |
+| Syntax, including unknown operations and numbers above 64 bits | The first token that does not fit, or the end of the file |
+| Character that starts no token | The character |
+| Name of a variable, type or field that does not exist or is of the wrong kind | The name, without a `*` before it |
+| Name declared twice, or reserved for a built-in type | The start of the second declaration: `func`, `type`, `let`, or the name of a parameter or field |
+| Wrong types or values in an operation, including unknown functions in `call.local` | The name of the operation, such as `add`, `local` or `dump` |
+| Condition that is not a `bool` | `if` or `for`, or `else` for an `else if` |
+| Wrong type in a `return` | `return` |
+| Reachable end, wrong signature of `main`, or struct that contains itself | `func` or `type`. For several structs, the first one in the source. |
+| Missing `main` | The first token |
+
+The wording of errors is not specified.
 
 The limits of the [HVIL compiler](../hvil/SPEC.md#11-compilation-and-limits), such as the size of a stack frame, also apply to HVSL programs.
 

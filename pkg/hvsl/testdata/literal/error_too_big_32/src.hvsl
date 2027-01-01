@@ -1,0 +1,3 @@
+func main() {
+    debug.dump(literal.uint(4294967296, 32));
+}

@@ -131,7 +131,7 @@ func constructor_NodeOption_None() -> enum_Option_class_Node {
 func constructor_NodeOption_Some(node *class_Node) -> enum_Option_class_Node {
     let option enum_Option_class_Node;
 
-    mem.store(mem.gep(mem.ptr(option).present), literal.false);
+    mem.store(mem.gep(mem.ptr(option).present), literal.true);
     mem.store(mem.gep(mem.ptr(option).node), node);
 
     return option;

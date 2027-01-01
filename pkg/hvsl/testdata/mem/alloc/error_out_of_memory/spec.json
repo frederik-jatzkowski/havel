@@ -1,0 +1,12 @@
+{
+  "execution": {
+    "stdout_lines": [
+      "src.hvsl:2:11 register content: 1"
+    ],
+    "errors": [
+      {
+        "contains": "out of memory"
+      }
+    ]
+  }
+}

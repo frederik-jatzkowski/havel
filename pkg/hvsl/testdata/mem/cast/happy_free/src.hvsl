@@ -1,0 +1,4 @@
+func main() {
+    mem.free(mem.cast(mem.alloc(u64), u8));
+    debug.dump(literal.true);
+}

@@ -1,0 +1,14 @@
+func main() {
+    debug.dump(call.local.later());
+}
+
+func later() -> u8 {
+    let s S;
+    mem.store(mem.gep(mem.ptr(s).x), literal.uint(3, 8));
+
+    return mem.load(mem.gep(mem.ptr(s).x));
+}
+
+type S struct {
+    x u8
+}

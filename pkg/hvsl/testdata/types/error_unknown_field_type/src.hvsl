@@ -1,0 +1,6 @@
+func main() {
+}
+
+type S struct {
+    x T
+}

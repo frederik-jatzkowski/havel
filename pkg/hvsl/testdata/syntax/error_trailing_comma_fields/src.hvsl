@@ -1,0 +1,6 @@
+func main() {
+}
+
+type S struct {
+    a u8,
+}

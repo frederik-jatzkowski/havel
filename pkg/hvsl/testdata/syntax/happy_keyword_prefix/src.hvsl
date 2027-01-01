@@ -1,0 +1,14 @@
+func main() {
+    let format u8;
+    let iffy u8;
+    let _return u8;
+    let letter u8;
+    mem.store(mem.ptr(format), literal.uint(1, 8));
+    mem.store(mem.ptr(iffy), literal.uint(2, 8));
+    mem.store(mem.ptr(_return), literal.uint(3, 8));
+    mem.store(mem.ptr(letter), literal.uint(4, 8));
+    debug.dump(format);
+    debug.dump(iffy);
+    debug.dump(_return);
+    debug.dump(letter);
+}

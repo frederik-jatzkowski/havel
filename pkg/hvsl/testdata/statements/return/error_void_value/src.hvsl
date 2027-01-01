@@ -1,0 +1,6 @@
+func main() {
+    return call.local.f();
+}
+
+func f() {
+}

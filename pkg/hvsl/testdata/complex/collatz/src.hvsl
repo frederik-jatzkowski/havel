@@ -30,7 +30,7 @@ func solve_collatz(n u64) -> u64 {
 
     return call.local.inc(
         call.local.solve_collatz(
-            alu.mul(n, literal.uint(3, 64))
+            alu.add(alu.mul(n, literal.uint(3, 64)), literal.uint(1, 64))
         )
     );
 }

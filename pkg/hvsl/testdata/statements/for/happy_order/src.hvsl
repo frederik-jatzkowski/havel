@@ -1,0 +1,18 @@
+func main() {
+    let i u8;
+
+    for call.local.test(i); call.local.step(mem.ptr(i)) {
+        debug.dump(alu.add(i, literal.uint(20, 8)));
+    }
+}
+
+func test(i u8) -> bool {
+    debug.dump(alu.add(i, literal.uint(10, 8)));
+
+    return alu.lt(i, literal.uint(2, 8));
+}
+
+func step(i *u8) {
+    debug.dump(alu.add(mem.load(i), literal.uint(30, 8)));
+    mem.store(i, alu.add(mem.load(i), literal.uint(1, 8)));
+}

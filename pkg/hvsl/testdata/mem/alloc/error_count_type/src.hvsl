@@ -1,0 +1,3 @@
+func main() {
+    mem.alloc(u8, literal.uint(1, 32));
+}

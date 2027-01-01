@@ -1,0 +1,26 @@
+func main() {
+    let source Outer;
+    let target *Outer;
+    mem.store(mem.gep(mem.ptr(source).first), literal.uint(1, 8));
+    mem.store(mem.gep(mem.ptr(source).inner.x), literal.uint(2, 16));
+    mem.store(mem.gep(mem.ptr(source).inner.y), literal.uint(3, 32));
+    mem.store(mem.gep(mem.ptr(source).last), literal.uint(4, 8));
+    mem.store(mem.ptr(target), mem.alloc(Outer, literal.uint(2, 64)));
+    mem.store(target, mem.load(mem.ptr(source)));
+    debug.dump(mem.load(mem.gep(target.first)));
+    debug.dump(mem.load(mem.gep(target.inner.x)));
+    debug.dump(mem.load(mem.gep(target.inner.y)));
+    debug.dump(mem.load(mem.gep(target.last)));
+    debug.dump(mem.load(mem.gep(target[literal.uint(1, 64)].first)));
+}
+
+type Outer struct {
+    first u8,
+    inner Inner,
+    last u8
+}
+
+type Inner struct {
+    x u16,
+    y u32
+}

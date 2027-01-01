@@ -1,0 +1,7 @@
+func main() {
+    debug.dump(literal.true);
+}
+
+func unused() {
+    debug.dump(x);
+}

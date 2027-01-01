@@ -1,0 +1,15 @@
+func main() {
+    let a Empty;
+    let b Empty;
+    mem.store(mem.ptr(a), b);
+    mem.store(mem.ptr(a), call.local.id(a));
+    mem.free(mem.alloc(Empty));
+    debug.dump(literal.true);
+}
+
+type Empty struct {
+}
+
+func id(e Empty) -> Empty {
+    return e;
+}

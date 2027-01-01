@@ -1,0 +1,4 @@
+func main() {
+    debug.dump(literal.uint(3, 8));
+}
+// no line break follows

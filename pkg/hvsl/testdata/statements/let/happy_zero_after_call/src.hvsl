@@ -1,0 +1,15 @@
+func main() {
+    call.local.fill();
+    call.local.show();
+}
+
+func fill() {
+    let x u64;
+    mem.store(mem.ptr(x), literal.uint(7, 64));
+    debug.dump(x);
+}
+
+func show() {
+    let x u64;
+    debug.dump(x);
+}

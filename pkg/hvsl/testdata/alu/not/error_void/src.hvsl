@@ -1,0 +1,3 @@
+func main() {
+    alu.not(call.local.main());
+}

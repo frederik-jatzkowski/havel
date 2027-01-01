@@ -1,0 +1,6 @@
+func main() {
+}
+
+type S struct {
+    inner S
+}

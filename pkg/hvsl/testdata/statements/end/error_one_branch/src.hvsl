@@ -1,0 +1,9 @@
+func main() {
+}
+
+func f(b bool) -> bool {
+    if b {
+        return b;
+    } else {
+    }
+}

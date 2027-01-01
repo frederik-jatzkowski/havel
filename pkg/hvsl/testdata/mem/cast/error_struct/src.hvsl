@@ -1,0 +1,14 @@
+func main() {
+    let n Number;
+    mem.cast(n, Header);
+}
+
+type Header struct {
+    next *Header,
+    marked bool
+}
+
+type Number struct {
+    header Header,
+    value u64
+}

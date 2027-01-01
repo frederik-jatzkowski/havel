@@ -1,0 +1,9 @@
+func main() {
+    let x u16;
+    let p *u16;
+    let q **u16;
+    mem.store(mem.ptr(p), mem.ptr(x));
+    mem.store(mem.ptr(q), mem.ptr(p));
+    mem.store(mem.load(q), literal.uint(7, 16));
+    debug.dump(x);
+}

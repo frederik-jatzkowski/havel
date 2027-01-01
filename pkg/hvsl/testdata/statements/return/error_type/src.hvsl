@@ -1,0 +1,6 @@
+func main() {
+}
+
+func f() -> u8 {
+    return literal.uint(1, 16);
+}

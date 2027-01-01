@@ -1,0 +1,7 @@
+func main() {
+    debug.dump(call.local.sum(literal.uint(1, 64), literal.uint(2, 64), literal.uint(3, 64), literal.uint(4, 64), literal.uint(5, 64), literal.uint(6, 64), literal.uint(7, 64), literal.uint(8, 64), literal.uint(9, 64), literal.uint(10, 64), literal.uint(11, 64), literal.uint(12, 64)));
+}
+
+func sum(a u64, b u64, c u64, d u64, e u64, f u64, g u64, h u64, i u64, j u64, k u64, l u64) -> u64 {
+    return alu.add(alu.add(alu.add(alu.add(alu.add(alu.add(alu.add(alu.add(alu.add(alu.add(alu.add(a, b), c), d), e), f), g), h), i), j), k), l);
+}

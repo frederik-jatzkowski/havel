@@ -1,0 +1,6 @@
+func main() {
+    debug.dump(literal.uint(010, 64));
+    debug.dump(literal.uint(09, 64));
+    debug.dump(literal.uint(0b00101, 64));
+    debug.dump(literal.uint(0x00ff, 64));
+}

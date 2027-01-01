@@ -1,0 +1,11 @@
+func main() {
+    let x u32;
+    let p *u8;
+    mem.store(mem.ptr(x), literal.uint(0x11223344, 32));
+    mem.store(mem.ptr(p), mem.cast(mem.ptr(x), u8));
+    debug.dump(mem.load(mem.gep(p[literal.uint(0, 64)])));
+    debug.dump(mem.load(mem.gep(p[literal.uint(1, 64)])));
+    debug.dump(mem.load(mem.gep(p[literal.uint(2, 64)])));
+    debug.dump(mem.load(mem.gep(p[literal.uint(3, 64)])));
+    debug.dump(mem.load(mem.cast(p, u16)));
+}

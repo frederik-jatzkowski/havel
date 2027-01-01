@@ -1,0 +1,10 @@
+func main() {
+    debug.dump(mem.load(mem.alloc(u64)));
+    debug.dump(mem.load(mem.gep(mem.alloc(Node).value)));
+    debug.dump(mem.load(mem.gep(mem.alloc(Node).next)));
+}
+
+type Node struct {
+    value u16,
+    next *Node
+}

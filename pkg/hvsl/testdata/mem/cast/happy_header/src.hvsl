@@ -1,0 +1,20 @@
+func main() {
+    let n *Number;
+    let h *Header;
+    mem.store(mem.ptr(n), mem.alloc(Number));
+    mem.store(mem.gep(n.value), literal.uint(42, 64));
+    mem.store(mem.ptr(h), mem.cast(n, Header));
+    mem.store(mem.gep(h.marked), literal.true);
+    debug.dump(mem.load(mem.gep(n.header.marked)));
+    debug.dump(mem.load(mem.gep(mem.cast(h, Number).value)));
+}
+
+type Header struct {
+    next *Header,
+    marked bool
+}
+
+type Number struct {
+    header Header,
+    value u64
+}

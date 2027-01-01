@@ -1,0 +1,3 @@
+func main() {
+    alu.not(literal.uint(1, 8));
+}

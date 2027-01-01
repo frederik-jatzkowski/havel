@@ -1,0 +1,7 @@
+func main() {
+    let f u8;
+    call.local.f();
+}
+
+func f() {
+}

@@ -1,0 +1,3 @@
+func main() {
+    debug.dump(alu.xor(literal.true, literal.false));
+}

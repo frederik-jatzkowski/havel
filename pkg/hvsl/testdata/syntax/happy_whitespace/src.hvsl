@@ -1,0 +1,4 @@
+func main ( ) { debug
+. dump ( literal	. uint ( 7 , 8 ) ) ; let p * * u8 ;
+
+}

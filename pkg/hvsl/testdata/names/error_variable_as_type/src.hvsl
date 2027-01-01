@@ -1,0 +1,7 @@
+func main() {
+    let T u8;
+    let x T;
+}
+
+type T struct {
+}

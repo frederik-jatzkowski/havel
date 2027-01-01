@@ -1,0 +1,3 @@
+func main() {
+    mem.copy(literal.true, literal.false);
+}

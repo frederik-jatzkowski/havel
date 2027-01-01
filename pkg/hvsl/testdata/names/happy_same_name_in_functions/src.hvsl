@@ -1,0 +1,12 @@
+func main() {
+    call.local.f(literal.uint(1, 8));
+    call.local.g(literal.uint(2, 16));
+}
+
+func f(x u8) {
+    debug.dump(x);
+}
+
+func g(x u16) {
+    debug.dump(x);
+}

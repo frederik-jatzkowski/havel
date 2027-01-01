@@ -1,0 +1,4 @@
+func main() {
+    let p *u16;
+    mem.store(mem.ptr(p), mem.cast(mem.alloc(u8), u8));
+}

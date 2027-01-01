@@ -1,0 +1,3 @@
+func main() {
+    mem.alloc(T);
+}
