@@ -13,7 +13,7 @@ import (
 func Spec() *gosetta.DefSpec {
 	f := gosetta.Passes().DefinitionFactory(ast.Spec())
 
-	return f.Pass(
+	return f.Pass(f.Namespace("names",
 		f.Declarations(
 			f.Declare(ast.BuiltinType.UseName, f.VisibleIn[ast.Program]()),
 			f.Declare(ast.Struct.UseName, f.VisibleIn[ast.Program]()),
@@ -26,5 +26,5 @@ func Spec() *gosetta.DefSpec {
 			f.ShadowingScope[ast.Function](),
 			f.ShadowingScope[ast.Body](),
 		),
-	)
+	))
 }

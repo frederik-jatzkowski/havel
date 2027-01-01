@@ -16,9 +16,9 @@ func Spec() *gosetta.AttrSpec {
 
 	return f.Pass(f.Rules(
 		f.For[ast.Label]().FromDeclaration(table),
-		f.For[ast.LabelAddress]().FromReference(table, ast.LabelAddress.UseLabel),
-		f.For[ast.Jump]().FromReference(table, ast.Jump.UseLabel),
-		f.For[ast.JumpIf]().FromReference(table, ast.JumpIf.UseLabel),
-		f.For[ast.LoadLabel]().FromReference(table, ast.LoadLabel.UseLabel),
+		f.For[ast.LabelAddress]().FromReference(table, "labels", ast.LabelAddress.UseLabel),
+		f.For[ast.Jump]().FromReference(table, "labels", ast.Jump.UseLabel),
+		f.For[ast.JumpIf]().FromReference(table, "labels", ast.JumpIf.UseLabel),
+		f.For[ast.LoadLabel]().FromReference(table, "labels", ast.LoadLabel.UseLabel),
 	))
 }

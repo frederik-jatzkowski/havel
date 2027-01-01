@@ -6,12 +6,12 @@ import (
 	"github.com/frederik-jatzkowski/go-lean/pkg/lean"
 
 	"github.com/frederik-jatzkowski/havel/internal/build"
-	"github.com/frederik-jatzkowski/havel/internal/hvil/core/registers/model"
+	"github.com/frederik-jatzkowski/havel/internal/hvil/core/resolved/model"
 	"github.com/frederik-jatzkowski/havel/internal/hvil/typed"
 	"github.com/frederik-jatzkowski/havel/internal/hvil/types"
 )
 
-func Global(c Context, node registersmodel.Global) lean.Result[typed.Global, build.Diagnostics] {
+func Global(c Context, node resolvedmodel.Global) lean.Result[typed.Global, build.Diagnostics] {
 	t := convert(node.Type)
 	global := func(initial lean.Option[typed.Constant]) typed.Global {
 		return typed.MakeGlobal(node.Span, node.Name, types.Size(t), initial)
@@ -22,15 +22,15 @@ func Global(c Context, node registersmodel.Global) lean.Result[typed.Global, bui
 	}
 
 	switch initializer := node.Initializer.Get().Case().(type) {
-	case registersmodel.Literal:
+	case resolvedmodel.Literal:
 		return result(global(lean.Some(typed.MakeNumber(initializer.Value))),
 			require(types.IsScalar(t), initializer.Span, "expected scalar but got "+types.String(t)),
 			fits(initializer.Value, t, initializer.Span))
-	case registersmodel.MemPtr:
+	case resolvedmodel.MemPtr:
 		return result(global(lean.Some(typed.MakeGlobalAddress(initializer.Variable))),
 			require(initializer.Path.IsEmpty(), initializer.Span, "an initializer cannot use the address of a field"),
 			require(types.IsRef(t), initializer.Span, types.String(t)+" is not a ref type"))
-	case registersmodel.CallPtr:
+	case resolvedmodel.CallPtr:
 		return result(global(lean.Some(typed.MakeFunctionPointer(initializer.Function))),
 			isSignature(t, c.Functions.Find(initializer.Key.ID).Get(), initializer.Span))
 	}
@@ -38,15 +38,15 @@ func Global(c Context, node registersmodel.Global) lean.Result[typed.Global, bui
 	return result(typed.Global{}, require(false, node.Span, "an initializer can only be a number, mem.ptr or call.ptr"))
 }
 
-func Variable(_ Context, node registersmodel.Variable) lean.Result[typed.Variable, build.Diagnostics] {
+func Variable(_ Context, node resolvedmodel.Variable) lean.Result[typed.Variable, build.Diagnostics] {
 	return result(typed.MakeVariable(node.Span, node.Name, types.Size(convert(node.Type))))
 }
 
-func Goto(_ Context, node registersmodel.Goto) lean.Result[typed.Terminator, build.Diagnostics] {
+func Goto(_ Context, node resolvedmodel.Goto) lean.Result[typed.Terminator, build.Diagnostics] {
 	return result(typed.MakeGoto(node.Span, node.Target.Name))
 }
 
-func If(c Context, node registersmodel.If) lean.Result[typed.Terminator, build.Diagnostics] {
+func If(c Context, node resolvedmodel.If) lean.Result[typed.Terminator, build.Diagnostics] {
 	condition := c.read(node.Condition)
 
 	return result(typed.MakeIf(node.Span, condition.Place, node.Then.Name, node.Else.Name),

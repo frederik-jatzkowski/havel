@@ -5,13 +5,13 @@ package structure
 import (
 	"github.com/frederik-jatzkowski/gosetta/pkg/gosetta"
 
-	"github.com/frederik-jatzkowski/havel/internal/hvil/core/registers"
+	"github.com/frederik-jatzkowski/havel/internal/hvil/core/resolved"
 	"github.com/frederik-jatzkowski/havel/internal/hvil/core/structure/model"
 )
 
 // Spec checks the rules that need no types.
 func Spec() *gosetta.ValidationSpec {
-	f := gosetta.Passes().ValidationFactory(registers.Spec())
+	f := gosetta.Passes().ValidationFactory(resolved.Spec())
 
 	return f.Pass(
 		f.Check(structuremodel.Program),

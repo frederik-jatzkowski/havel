@@ -4,7 +4,7 @@ import (
 	"github.com/frederik-jatzkowski/go-lean/pkg/lean"
 
 	"github.com/frederik-jatzkowski/havel/internal/build"
-	"github.com/frederik-jatzkowski/havel/internal/hvil/core/registers/model"
+	"github.com/frederik-jatzkowski/havel/internal/hvil/core/resolved/model"
 	"github.com/frederik-jatzkowski/havel/internal/hvil/ir"
 	"github.com/frederik-jatzkowski/havel/internal/hvil/typed"
 	"github.com/frederik-jatzkowski/havel/internal/hvil/types"
@@ -32,25 +32,25 @@ type target struct {
 	Place typed.Place
 }
 
-func InitialContext(program registersmodel.Program) Context {
+func InitialContext(program resolvedmodel.Program) Context {
 	globals := lean.FoldList(program.Globals, Context{}, addGlobal)
 
 	return lean.FoldList(program.Functions, globals, addFunction)
 }
 
-func addGlobal(node registersmodel.Global, c Context) Context {
+func addGlobal(node resolvedmodel.Global, c Context) Context {
 	c.Variables = c.Variables.Insert(node.Key.ID, variable{Global: true, Type: convert(node.Type)})
 
 	return c
 }
 
-func addVariable(node registersmodel.Variable, c Context) Context {
+func addVariable(node resolvedmodel.Variable, c Context) Context {
 	c.Variables = c.Variables.Insert(node.Key.ID, variable{Global: false, Type: convert(node.Type)})
 
 	return c
 }
 
-func addFunction(node registersmodel.Function, c Context) Context {
+func addFunction(node resolvedmodel.Function, c Context) Context {
 	c.Functions = c.Functions.Insert(node.Key.ID, signature(node))
 	c = lean.FoldList(node.Parameters, c, addVariable)
 	c = lean.FoldList(node.Locals, c, addVariable)
@@ -58,43 +58,43 @@ func addFunction(node registersmodel.Function, c Context) Context {
 	return lean.FoldList(node.Blocks, c, addBlock)
 }
 
-func addBlock(node registersmodel.Block, c Context) Context {
+func addBlock(node resolvedmodel.Block, c Context) Context {
 	return lean.FoldList(node.Instructions, c, addInstruction)
 }
 
-func addInstruction(node registersmodel.Instruction, c Context) Context {
-	if register, ok := node.Target.Get().Case().(registersmodel.RegisterWrite); ok && node.Target.IsSome() {
+func addInstruction(node resolvedmodel.Instruction, c Context) Context {
+	if register, ok := node.Target.Get().Case().(resolvedmodel.RegisterWrite); ok && node.Target.IsSome() {
 		c.Registers = c.Registers.Insert(register.Key.ID, convert(register.Type))
 	}
 
 	return c
 }
 
-func signature(node registersmodel.Function) types.Type {
-	parameters := lean.FoldList(node.Parameters, nil, func(next registersmodel.Variable, all []types.Type) []types.Type {
+func signature(node resolvedmodel.Function) types.Type {
+	parameters := lean.FoldList(node.Parameters, nil, func(next resolvedmodel.Variable, all []types.Type) []types.Type {
 		return append(all, convert(next.Type))
 	})
 
 	return types.NewTypeFunctionType(types.FunctionType{Parameters: lean.ListFromSlice(parameters)})
 }
 
-func convert(t registersmodel.Type) types.Type {
+func convert(t resolvedmodel.Type) types.Type {
 	switch node := t.Case().(type) {
-	case registersmodel.ScalarType:
+	case resolvedmodel.ScalarType:
 		return types.Scalar(node.Size)
-	case registersmodel.RefType:
+	case resolvedmodel.RefType:
 		return types.Pointer()
-	case registersmodel.FunctionType:
+	case resolvedmodel.FunctionType:
 		return types.NewTypeFunctionType(types.FunctionType{Parameters: convertAll(node.Parameters)})
-	case registersmodel.CompositeType:
+	case resolvedmodel.CompositeType:
 		return types.NewTypeCompositeType(types.CompositeType{Fields: convertAll(node.Fields)})
 	}
 
 	return types.Type{}
 }
 
-func convertAll(list lean.List[registersmodel.Type]) lean.List[types.Type] {
-	return lean.ListFromSlice(lean.FoldList(list, nil, func(next registersmodel.Type, all []types.Type) []types.Type {
+func convertAll(list lean.List[resolvedmodel.Type]) lean.List[types.Type] {
+	return lean.ListFromSlice(lean.FoldList(list, nil, func(next resolvedmodel.Type, all []types.Type) []types.Type {
 		return append(all, convert(next))
 	}))
 }
@@ -107,13 +107,13 @@ type value struct {
 	Failure check
 }
 
-func (c Context) read(read registersmodel.Read) value {
+func (c Context) read(read resolvedmodel.Read) value {
 	switch node := read.Case().(type) {
-	case registersmodel.RegisterRead:
+	case resolvedmodel.RegisterRead:
 		t := c.Registers.Find(node.Key.ID).Get()
 
 		return value{Place: typed.MakeRegisterPlace(node.Name, types.Size(t)), Type: t, Span: node.Span, Failure: passed}
-	case registersmodel.VariableRead:
+	case resolvedmodel.VariableRead:
 		return c.variable(node.Span, node.Key.ID, node.Name, node.Path)
 	}
 
@@ -134,7 +134,7 @@ func (c Context) variable(span Span, key uint32, name string, path lean.List[uin
 }
 
 // WithTarget checks the target of an instruction and makes it available to the operation.
-func WithTarget(c Context, node registersmodel.Instruction) lean.Result[Context, build.Diagnostics] {
+func WithTarget(c Context, node resolvedmodel.Instruction) lean.Result[Context, build.Diagnostics] {
 	if !node.Target.IsSome() {
 		c.Target = target{}
 
@@ -144,10 +144,10 @@ func WithTarget(c Context, node registersmodel.Instruction) lean.Result[Context,
 	written := value{}
 
 	switch write := node.Target.Get().Case().(type) {
-	case registersmodel.RegisterWrite:
+	case resolvedmodel.RegisterWrite:
 		t := convert(write.Type)
 		written = value{Place: typed.MakeRegisterPlace(write.Name, types.Size(t)), Type: t, Span: write.Span, Failure: passed}
-	case registersmodel.VariableWrite:
+	case resolvedmodel.VariableWrite:
 		written = c.variable(write.Span, write.Key.ID, write.Name, write.Path)
 	}
 

@@ -6,7 +6,7 @@ import (
 	"github.com/frederik-jatzkowski/go-lean/pkg/lean"
 
 	"github.com/frederik-jatzkowski/havel/internal/build"
-	"github.com/frederik-jatzkowski/havel/internal/hvil/core/registers/model"
+	"github.com/frederik-jatzkowski/havel/internal/hvil/core/resolved/model"
 	"github.com/frederik-jatzkowski/havel/internal/hvil/ir"
 	"github.com/frederik-jatzkowski/havel/internal/hvil/typed"
 	"github.com/frederik-jatzkowski/havel/internal/hvil/types"
@@ -28,7 +28,7 @@ func (c Context) emitResult(instruction typed.Instruction, checks ...check) Inst
 	return emit(instruction, checks...)
 }
 
-func Literal(c Context, node registersmodel.Literal) Instructions {
+func Literal(c Context, node resolvedmodel.Literal) Instructions {
 	t := c.Target.Type
 
 	return emit(typed.MakeLiteral(node.Span, c.Target.Place, node.Value),
@@ -36,7 +36,7 @@ func Literal(c Context, node registersmodel.Literal) Instructions {
 		fits(node.Value, t, node.Span))
 }
 
-func AluMove(c Context, node registersmodel.AluMove) Instructions {
+func AluMove(c Context, node resolvedmodel.AluMove) Instructions {
 	operand := c.read(node.Value)
 
 	return emit(typed.MakeMove(node.Span, c.Target.Place, operand.Place),
@@ -44,28 +44,28 @@ func AluMove(c Context, node registersmodel.AluMove) Instructions {
 		require(types.Equal(operand.Type, c.Target.Type), node.Span, "cannot assign "+types.String(operand.Type)+" to "+types.String(c.Target.Type)))
 }
 
-func AluAddU(c Context, node registersmodel.AluAddU) Instructions {
+func AluAddU(c Context, node resolvedmodel.AluAddU) Instructions {
 	return c.arithmetic(node.Span, ir.Add, node.Left, node.Right)
 }
 
-func AluSubU(c Context, node registersmodel.AluSubU) Instructions {
+func AluSubU(c Context, node resolvedmodel.AluSubU) Instructions {
 	return c.arithmetic(node.Span, ir.Sub, node.Left, node.Right)
 }
 
-func AluMulU(c Context, node registersmodel.AluMulU) Instructions {
+func AluMulU(c Context, node resolvedmodel.AluMulU) Instructions {
 	return c.arithmetic(node.Span, ir.Mul, node.Left, node.Right)
 }
 
-func AluDivU(c Context, node registersmodel.AluDivU) Instructions {
+func AluDivU(c Context, node resolvedmodel.AluDivU) Instructions {
 	return c.arithmetic(node.Span, ir.Div, node.Left, node.Right)
 }
 
-func AluModU(c Context, node registersmodel.AluModU) Instructions {
+func AluModU(c Context, node resolvedmodel.AluModU) Instructions {
 	return c.arithmetic(node.Span, ir.Mod, node.Left, node.Right)
 }
 
 // arithmetic compares only the size of the target, so that the result can be a pointer.
-func (c Context) arithmetic(span Span, operator ir.Operator, leftRead, rightRead registersmodel.Read) Instructions {
+func (c Context) arithmetic(span Span, operator ir.Operator, leftRead, rightRead resolvedmodel.Read) Instructions {
 	left, right := c.read(leftRead), c.read(rightRead)
 
 	return emit(typed.MakeBinary(span, c.Target.Place, operator, left.Place, right.Place),
@@ -74,21 +74,21 @@ func (c Context) arithmetic(span Span, operator ir.Operator, leftRead, rightRead
 			"cannot assign "+types.String(left.Type)+" to "+types.String(c.Target.Type)))
 }
 
-func AluEq(c Context, node registersmodel.AluEq) Instructions {
+func AluEq(c Context, node resolvedmodel.AluEq) Instructions {
 	left, right := c.read(node.Left), c.read(node.Right)
 
 	return emit(typed.MakeBinary(node.Span, c.Target.Place, ir.Equal, left.Place, right.Place),
 		left.Failure, right.Failure, notComposite(left), notComposite(right), c.toByte(node.Span), equalSizes(left, right, node.Span))
 }
 
-func AluLtU(c Context, node registersmodel.AluLtU) Instructions {
+func AluLtU(c Context, node resolvedmodel.AluLtU) Instructions {
 	left, right := c.read(node.Left), c.read(node.Right)
 
 	return emit(typed.MakeBinary(node.Span, c.Target.Place, ir.LessThan, left.Place, right.Place),
 		left.Failure, right.Failure, scalar(left), scalar(right), c.toByte(node.Span), equalSizes(left, right, node.Span))
 }
 
-func MemAlloc(c Context, node registersmodel.MemAlloc) Instructions {
+func MemAlloc(c Context, node resolvedmodel.MemAlloc) Instructions {
 	size := c.read(node.Size)
 
 	return emit(typed.MakeAlloc(node.Span, c.Target.Place, size.Place),
@@ -97,26 +97,26 @@ func MemAlloc(c Context, node registersmodel.MemAlloc) Instructions {
 		require(types.IsScalar(size.Type), size.Span, types.String(size.Type)+" is not a scalar type"))
 }
 
-func MemFree(c Context, node registersmodel.MemFree) Instructions {
+func MemFree(c Context, node resolvedmodel.MemFree) Instructions {
 	pointer := c.read(node.Pointer)
 
 	return emit(typed.MakeFree(node.Span, pointer.Place), pointer.Failure, c.noTarget(node.Span), isRef(pointer, node.Span))
 }
 
-func MemLoad(c Context, node registersmodel.MemLoad) Instructions {
+func MemLoad(c Context, node resolvedmodel.MemLoad) Instructions {
 	pointer := c.read(node.Pointer)
 
 	return c.emitResult(typed.MakeLoad(node.Span, c.Target.Place, pointer.Place), pointer.Failure, isRef(pointer, node.Span))
 }
 
-func MemStore(c Context, node registersmodel.MemStore) Instructions {
+func MemStore(c Context, node resolvedmodel.MemStore) Instructions {
 	pointer, operand := c.read(node.Pointer), c.read(node.Value)
 
 	return emit(typed.MakeStore(node.Span, pointer.Place, operand.Place),
 		pointer.Failure, operand.Failure, c.noTarget(node.Span), isRef(pointer, node.Span), notComposite(operand))
 }
 
-func MemCopy(c Context, node registersmodel.MemCopy) Instructions {
+func MemCopy(c Context, node resolvedmodel.MemCopy) Instructions {
 	destination, source, size := c.read(node.Destination), c.read(node.Source), c.read(node.Size)
 
 	return emit(typed.MakeCopy(node.Span, destination.Place, source.Place, size.Place),
@@ -125,14 +125,14 @@ func MemCopy(c Context, node registersmodel.MemCopy) Instructions {
 		require(types.Equal(size.Type, types.Index()), size.Span, "size must be 8 byte but was "+types.String(size.Type)))
 }
 
-func MemPtr(c Context, node registersmodel.MemPtr) Instructions {
+func MemPtr(c Context, node resolvedmodel.MemPtr) Instructions {
 	selected := c.variable(node.Span, node.Key.ID, node.Variable, node.Path)
 	place, _ := selected.Place.Case().(typed.VariablePlace)
 
 	return c.emitResult(typed.MakeAddressOf(node.Span, c.Target.Place, place.Variable), selected.Failure, c.toRef(node.Span))
 }
 
-func MemSizeof(c Context, node registersmodel.MemSizeof) Instructions {
+func MemSizeof(c Context, node resolvedmodel.MemSizeof) Instructions {
 	size, t := types.Size(convert(node.Type)), c.Target.Type
 
 	return c.emitResult(typed.MakeLiteral(node.Span, c.Target.Place, size),
@@ -141,12 +141,12 @@ func MemSizeof(c Context, node registersmodel.MemSizeof) Instructions {
 			"cannot assign size "+strconv.FormatUint(size, 10)+" to "+types.String(t)+": value too big"))
 }
 
-func MemElementPtr(c Context, node registersmodel.MemElementPtr) Instructions {
+func MemElementPtr(c Context, node resolvedmodel.MemElementPtr) Instructions {
 	pointer, element := c.read(node.Pointer), convert(node.Type)
 	selected, size := types.Select(element, node.Path), types.Size(element)
 	failure := require(selected.Error == "", node.Span, selected.Error)
 
-	if read, ok := node.Index.Case().(registersmodel.ReadIndex); ok {
+	if read, ok := node.Index.Case().(resolvedmodel.ReadIndex); ok {
 		index := c.read(read.Value)
 
 		return c.emitResult(
@@ -156,14 +156,14 @@ func MemElementPtr(c Context, node registersmodel.MemElementPtr) Instructions {
 			c.toRef(node.Span))
 	}
 
-	number, _ := node.Index.Case().(registersmodel.NumberIndex)
+	number, _ := node.Index.Case().(resolvedmodel.NumberIndex)
 
 	return c.emitResult(
 		typed.MakeElementAddress(node.Span, c.Target.Place, pointer.Place, lean.None[typed.Place](), size, number.Value*size+selected.Offset),
 		pointer.Failure, isRef(pointer, pointer.Span), failure, c.toRef(node.Span))
 }
 
-func CallLocal(c Context, node registersmodel.CallLocal) Instructions {
+func CallLocal(c Context, node resolvedmodel.CallLocal) Instructions {
 	arguments := c.arguments(node.Arguments)
 
 	return emit(typed.MakeCall(node.Span, typed.MakeDirectCallee(node.Function), arguments.Places),
@@ -171,7 +171,7 @@ func CallLocal(c Context, node registersmodel.CallLocal) Instructions {
 		isSignature(c.Functions.Find(node.Key.ID).Get(), arguments.Signature, node.Span))
 }
 
-func CallDyn(c Context, node registersmodel.CallDyn) Instructions {
+func CallDyn(c Context, node resolvedmodel.CallDyn) Instructions {
 	pointer, arguments := c.read(node.Pointer), c.arguments(node.Arguments)
 
 	return emit(typed.MakeCall(node.Span, typed.MakePointerCallee(pointer.Place), arguments.Places),
@@ -179,12 +179,12 @@ func CallDyn(c Context, node registersmodel.CallDyn) Instructions {
 		isSignature(pointer.Type, arguments.Signature, node.Span))
 }
 
-func CallPtr(c Context, node registersmodel.CallPtr) Instructions {
+func CallPtr(c Context, node resolvedmodel.CallPtr) Instructions {
 	return emit(typed.MakeFunctionAddress(node.Span, c.Target.Place, node.Function),
 		isSignature(c.Target.Type, c.Functions.Find(node.Key.ID).Get(), node.Span))
 }
 
-func DebugDump(c Context, node registersmodel.DebugDump) Instructions {
+func DebugDump(c Context, node resolvedmodel.DebugDump) Instructions {
 	operand := c.read(node.Value)
 
 	return emit(typed.MakeDump(node.Span, operand.Place), operand.Failure, c.noTarget(node.Span), notComposite(operand))
@@ -197,7 +197,7 @@ type arguments struct {
 	Failure   check
 }
 
-func (c Context) arguments(reads lean.List[registersmodel.Read]) arguments {
+func (c Context) arguments(reads lean.List[resolvedmodel.Read]) arguments {
 	places, parameters, failure := []typed.Place{}, []types.Type{}, passed
 
 	for _, read := range reads.ToSlice() {

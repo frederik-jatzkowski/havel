@@ -12,8 +12,8 @@ import (
 func Spec() *gosetta.DefSpec {
 	f := gosetta.Passes().DefinitionFactory(ast.Spec())
 
-	return f.Pass(
+	return f.Pass(f.Namespace("labels",
 		f.Declarations(f.Declare(ast.Label.UseName, f.VisibleIn[ast.Program]())),
 		f.Scopes(f.IndependentScope[ast.Program]()),
-	)
+	))
 }

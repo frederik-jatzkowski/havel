@@ -20,9 +20,9 @@ func Spec() *gosetta.AttrSpec {
 		f.For[ast.Function]().FromDeclaration(table),
 		f.For[ast.Parameter]().FromDeclaration(table),
 		f.For[ast.Let]().FromDeclaration(table),
-		f.For[ast.NamedType]().FromReference(table, ast.NamedType.UseName),
-		f.For[ast.VariableRead]().FromReference(table, ast.VariableRead.UseName),
-		f.For[ast.VariableName]().FromReference(table, ast.VariableName.UseName),
-		f.For[ast.CallLocal]().FromReference(table, ast.CallLocal.UseFunction),
+		f.For[ast.NamedType]().FromReference(table, "names", ast.NamedType.UseName),
+		f.For[ast.VariableRead]().FromReference(table, "names", ast.VariableRead.UseName),
+		f.For[ast.VariableName]().FromReference(table, "names", ast.VariableName.UseName),
+		f.For[ast.CallLocal]().FromReference(table, "names", ast.CallLocal.UseFunction),
 	))
 }
