@@ -13,8 +13,8 @@ high-level language  ->  HVSL  ->  HVIL  ->  assembly  ->  bytecode VM
 
 | Stage | Role | Location |
 | --- | --- | --- |
-| High-level language | Garbage-collected source language. Its concepts are not designed yet. | - |
-| HVSL | Intermediate level above HVIL. The garbage collector and its pointer traversal code will already be part of this representation. Optimizations that are simpler at this level, probably including function inlining, belong here. | `pkg/hvsl` |
+| High-level language (HV) | Garbage-collected source language. Its concepts are not designed yet. | - |
+| HVSL | Intermediate level above HVIL. Its memory management is completely manual. The HV compiler will output the garbage collector, with its pointer traversal code, as HVSL code. Optimizations that are simpler at this level, probably including function inlining, belong here. | `pkg/hvsl` |
 | HVIL | Low-level, typed, block-based representation with registers and explicit memory | `internal/hvil` |
 | Assembly | Symbolic VM instructions with labels | `internal/backend/virtualmachine/assembly` |
 | Bytecode VM | Register machine that runs the result | `pkg/architecture/virtualmachine` |
@@ -67,6 +67,7 @@ Do not start on a later step unless asked.
 
 ## Specifications
 
+- [HVSL](pkg/hvsl/SPEC.md)
 - [HVIL](pkg/hvil/SPEC.md)
 - [Bytecode VM](pkg/architecture/virtualmachine/SPEC.md)
 - [Assembly](internal/backend/virtualmachine/assembly/SPEC.md)
