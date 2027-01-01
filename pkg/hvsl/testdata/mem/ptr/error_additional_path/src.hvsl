@@ -1,0 +1,4 @@
+func main() {
+    let x u8;
+    mem.ptr(x.a);
+}

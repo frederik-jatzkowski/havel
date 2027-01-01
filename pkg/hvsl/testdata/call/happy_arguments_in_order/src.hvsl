@@ -1,0 +1,25 @@
+func main() {
+    // An operand keeps its value, even if a later operand changes the variable.
+    let x u8;
+    let p Pair;
+    debug.dump(alu.sub(call.local.next(mem.ptr(x)), x));
+    debug.dump(alu.add(alu.mul(x, literal.uint(10, 8)), call.local.next(mem.ptr(x))));
+    debug.dump(call.local.first(p, call.local.change(mem.ptr(p))));
+    debug.dump(mem.load(mem.gep(mem.ptr(p).a)));
+}
+
+type Pair struct { a u8 }
+
+func next(x *u8) -> u8 {
+    mem.store(x, alu.add(mem.load(x), literal.uint(1, 8)));
+    return mem.load(x);
+}
+
+func change(p *Pair) -> bool {
+    mem.store(mem.gep(p.a), literal.uint(7, 8));
+    return literal.true;
+}
+
+func first(p Pair, ignored bool) -> u8 {
+    return mem.load(mem.gep(mem.ptr(p).a));
+}

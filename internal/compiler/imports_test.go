@@ -41,15 +41,27 @@ func imports(t *testing.T, directory string) map[string]string {
 	return found
 }
 
-// TestImports checks that HVIL knows no backend, and that backends know only the last representation of HVIL.
+// TestImports checks that each language knows only the one below it, and only the representation where the two meet.
 func TestImports(t *testing.T) {
-	for name, path := range imports(t, "../hvil") {
-		assert.False(t, strings.HasPrefix(name, "backend") || strings.HasPrefix(name, "compiler"), "%s imports %s", path, name)
+	forbid := func(directory string, prefixes ...string) {
+		for name, path := range imports(t, directory) {
+			for _, prefix := range prefixes {
+				assert.False(t, strings.HasPrefix(name, prefix), "%s imports %s", path, name)
+			}
+		}
+	}
+
+	forbid("../hvsl", "backend", "compiler")
+	forbid("../hvil", "backend", "compiler", "hvsl")
+	forbid("../backend", "compiler", "hvsl")
+
+	for name, path := range imports(t, "../hvsl") {
+		if strings.HasPrefix(name, "hvil/") {
+			assert.Contains(t, []string{"hvil/ast", "hvil/types"}, name, path)
+		}
 	}
 
 	for name, path := range imports(t, "../backend") {
-		assert.False(t, strings.HasPrefix(name, "compiler"), "%s imports %s", path, name)
-
 		if strings.HasPrefix(name, "hvil/") {
 			assert.Contains(t, []string{"hvil/mir", "hvil/ir"}, name, path)
 		}

@@ -4,7 +4,7 @@ HVSL is the statically typed, structured intermediate language above [HVIL](../h
 
 HVSL is type-checked but not memory-safe. Like C, it does not check bounds or the validity of pointers. A safe high-level language has to generate the checks it needs (see [10.4](#104-undefined-behavior)).
 
-This document defines the correct behavior of HVSL programs and of their compiler. The compiler in `pkg/hvsl` is incomplete. Its departures from this document are listed in [DEFECTS.md](../../DEFECTS.md).
+This document defines the correct behavior of HVSL programs and of their compiler. The compiler is in `internal/hvsl`.
 
 ## Contents
 
@@ -187,10 +187,11 @@ Functions, types and variables share one namespace. Fields have their own namesp
 | --- | --- | --- |
 | `bool`, `u8`, `u16`, `u32`, `u64` | Program | - |
 | Functions and types | Program | Allowed |
-| Parameters | Function | - |
+| Parameters | Body of the function | - |
 | Variables from `let` | Rest of the enclosing body | Not allowed |
 
 - Declaring a name twice in the same scope is an error. Parameters and the variables of the outermost body share one scope.
+- The types in a signature always refer to the types of the program. In `func f(T u8, x T)`, the type of `x` is not affected by the parameter `T`.
 - The names of the built-in types belong to the scope of the program, so no function or type can have such a name.
 - Each body of an `if`, `else` or `for` has its own scope. Its variables are not visible outside.
 - An inner scope may shadow names of an outer one, including functions and types. The shadowed object is then inaccessible. `call.local.f` is an error if `f` refers to a variable.
@@ -509,9 +510,11 @@ The compiler lowers HVSL to the AST of HVIL, which is then checked and compiled 
 | Reachable end, wrong signature of `main`, or struct that contains itself | `func` or `type`. For several structs, the first one in the source. |
 | Missing `main` | The first token |
 
-The wording of errors is not specified.
+The wording of errors is not specified. If a program has several errors, it is not specified which one is reported.
 
-The limits of the [HVIL compiler](../hvil/SPEC.md#11-compilation-and-limits), such as the size of a stack frame, also apply to HVSL programs.
+The limits of the [HVIL compiler](../hvil/SPEC.md#11-compilation-and-limits), such as the size of a stack frame, also apply to HVSL programs. Exceeding one is reported at the position in the HVSL source. Results of calls and struct values in expressions take up space in the frame of their function.
+
+The compiler represents a struct by all of its fields, including those of inner structs. Types whose number of fields grows exponentially, such as 30 structs that each contain the previous one twice, can exhaust its memory.
 
 ## 12. Open additions
 

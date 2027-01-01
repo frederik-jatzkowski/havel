@@ -3,7 +3,7 @@
 HVIL is the statically typed, block-structured intermediate language of the Havel compiler toolchain.
 This document defines the correct behavior of HVIL programs and of the compiler in `internal/hvil` and `internal/compiler/hvilvm`.
 
-The old compiler in `pkg/hvil` is kept until HVSL no longer needs it. Its departures from this document are listed in [DEFECTS.md](../../DEFECTS.md).
+The old compiler in `pkg/hvil` is only used by `havel hvil dump`. Its departures from this document are listed in [DEFECTS.md](../../DEFECTS.md).
 
 Related documents:
 

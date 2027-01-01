@@ -1,0 +1,26 @@
+func main() {
+    let x s;
+    let X S;
+    mem.store(mem.ptr(x), call.local.f());
+    mem.store(mem.ptr(X), call.local.F());
+    debug.dump(mem.load(mem.gep(mem.ptr(x).a)));
+    debug.dump(mem.load(mem.gep(mem.ptr(X).a)));
+    debug.dump(mem.load(mem.gep(mem.ptr(X).A)));
+}
+
+type s struct { a u8 }
+
+type S struct { a u16, A u16 }
+
+func f() -> s {
+    let r s;
+    mem.store(mem.gep(mem.ptr(r).a), literal.uint(1, 8));
+    return r;
+}
+
+func F() -> S {
+    let r S;
+    mem.store(mem.gep(mem.ptr(r).a), literal.uint(2, 16));
+    mem.store(mem.gep(mem.ptr(r).A), literal.uint(3, 16));
+    return r;
+}

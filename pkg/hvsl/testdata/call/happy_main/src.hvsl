@@ -1,0 +1,6 @@
+func main() {
+    debug.dump(literal.uint(1, 8));
+    if literal.false {
+        call.local.main();
+    }
+}

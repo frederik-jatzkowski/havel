@@ -1,0 +1,14 @@
+func main() {
+    let t T;
+    mem.store(mem.gep(mem.ptr(t).a), literal.uint(300, 16));
+    call.local.f(literal.uint(5, 8), t, literal.uint(6, 8));
+}
+
+type T struct { a u16 }
+
+// The parameters are visible only in the body, so all types are those of the program.
+func f(T u8, x T, u8 u8) {
+    debug.dump(T);
+    debug.dump(mem.load(mem.gep(mem.ptr(x).a)));
+    debug.dump(u8);
+}

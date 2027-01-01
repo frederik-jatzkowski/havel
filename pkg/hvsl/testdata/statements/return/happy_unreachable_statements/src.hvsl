@@ -1,0 +1,34 @@
+func main() {
+    call.local.f(literal.true);
+    call.local.f(literal.false);
+    debug.dump(call.local.g(literal.true));
+    debug.dump(call.local.g(literal.false));
+}
+
+func f(early bool) {
+    for literal.true; debug.dump(literal.uint(100, 8)) {
+        if early {
+            debug.dump(literal.uint(1, 8));
+            return;
+            debug.dump(literal.uint(101, 8));
+        } else {
+            debug.dump(literal.uint(2, 8));
+            return;
+            for literal.true; {
+                return;
+                let x u8;
+            }
+        }
+        debug.dump(literal.uint(102, 8));
+    }
+}
+
+func g(b bool) -> u8 {
+    if b {
+        return literal.uint(3, 8);
+        return literal.uint(103, 8);
+    }
+    return literal.uint(4, 8);
+    debug.dump(literal.uint(104, 8));
+    return literal.uint(105, 8);
+}

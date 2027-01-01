@@ -23,9 +23,6 @@ import (
 
 type Compile func(path string, source []byte) (*bytecode.P, error)
 
-// ErrNotGenerated is returned by a compiler that accepts a program but cannot generate bytecode for it yet.
-var ErrNotGenerated = errors.New("generating bytecode is not implemented")
-
 // compilerError is an expected error. Either Contains is set, or Position and, except for HVSL, Message.
 type compilerError struct {
 	Contains string `json:"contains"`
@@ -52,12 +49,23 @@ type expectation struct {
 // Run tests each directory below root that contains the given source file.
 func Run(t *testing.T, root, file string, compile Compile) {
 	t.Helper()
+	run(t, root, file, compile, compilerError.reportedBy)
+}
+
+// RunHVSL is Run for HVSL. Only the positions of errors are compared, because HVSL doesn't define their wording.
+func RunHVSL(t *testing.T, root, file string, compile Compile) {
+	t.Helper()
+	run(t, root, file, compile, compilerError.reportedAt)
+}
+
+func run(t *testing.T, root, file string, compile Compile, reported func(compilerError, string, error) bool) {
+	t.Helper()
 
 	for _, directory := range Directories(t, root, file) {
 		t.Run(directory, func(t *testing.T) {
 			t.Parallel()
 
-			for _, problem := range check(t, filepath.Join(root, directory), file, compile, compilerError.reportedBy).problems {
+			for _, problem := range check(t, filepath.Join(root, directory), file, compile, reported) {
 				t.Error(problem)
 			}
 		})
@@ -66,24 +74,6 @@ func Run(t *testing.T, root, file string, compile Compile) {
 
 // RunOld is Run for the old HVIL compiler. The known failures must fail, so that the list stays correct.
 func RunOld(t *testing.T, root, file string, knownFailures []string, compile Compile) {
-	t.Helper()
-	runWithFailures(t, root, file, knownFailures, compile, compilerError.reportedByOld)
-}
-
-// RunHVSL is RunOld for the HVSL compiler. Only the positions of errors are compared, because HVSL doesn't define
-// their wording yet. If the compiler returns ErrNotGenerated for a valid program, the test is skipped after the checks.
-func RunHVSL(t *testing.T, root, file string, knownFailures []string, compile Compile) {
-	t.Helper()
-	runWithFailures(t, root, file, knownFailures, compile, compilerError.reportedAt)
-}
-
-func runWithFailures(
-	t *testing.T,
-	root, file string,
-	knownFailures []string,
-	compile Compile,
-	reported func(compilerError, string, error) bool,
-) {
 	t.Helper()
 
 	directories := Directories(t, root, file)
@@ -95,19 +85,15 @@ func runWithFailures(
 		t.Run(directory, func(t *testing.T) {
 			t.Parallel()
 
-			result := check(t, filepath.Join(root, directory), file, compile, reported)
+			problems := check(t, filepath.Join(root, directory), file, compile, compilerError.reportedByOld)
 			if slices.Contains(knownFailures, directory) {
-				assert.NotEmpty(t, result.problems, "the fixture passes and is no longer a known failure")
+				assert.NotEmpty(t, problems, "the fixture passes and is no longer a known failure")
 
 				return
 			}
 
-			for _, problem := range result.problems {
+			for _, problem := range problems {
 				t.Error(problem)
-			}
-
-			if result.notGenerated {
-				t.Skip("accepted as expected, but not executed: " + ErrNotGenerated.Error())
 			}
 		})
 	}
@@ -161,20 +147,13 @@ func (e compilerError) reportedAt(file string, err error) bool {
 	return position != nil && position[1] == e.Position
 }
 
-// result is what check found out about a program.
-type result struct {
-	problems []string
-	// notGenerated is set if the program was accepted but could not be executed.
-	notGenerated bool
-}
-
 // check compiles and runs a program and returns everything that differs from its expectation.
 func check(
 	t *testing.T,
 	directory, file string,
 	compile Compile,
 	reported func(compilerError, string, error) bool,
-) (found result) {
+) (problems []string) {
 	t.Helper()
 
 	path := filepath.Join(directory, file)
@@ -191,43 +170,33 @@ func check(
 
 	defer func() {
 		if cause := recover(); cause != nil {
-			found.problems = append(found.problems, "panic: "+strings.TrimSpace(toString(cause)))
+			problems = append(problems, "panic: "+strings.TrimSpace(toString(cause)))
 		}
 	}()
 
 	byteCode, err := compile(path, source)
-
-	notGenerated := errors.Is(err, ErrNotGenerated)
-	if notGenerated {
-		err = nil
-	}
-
 	if len(expected.Compiler.Errors) > 0 && err == nil {
-		return result{problems: []string{"expected a compiler error"}}
+		return []string{"expected a compiler error"}
 	}
 
 	if len(expected.Compiler.Errors) == 0 && err != nil {
-		return result{problems: []string{"unexpected compiler error: " + err.Error()}}
-	}
-
-	if notGenerated {
-		return result{notGenerated: true}
+		return []string{"unexpected compiler error: " + err.Error()}
 	}
 
 	if err != nil {
 		for _, want := range expected.Compiler.Errors {
 			if !reported(want, file, err) {
-				found.problems = append(found.problems, "expected compiler error "+toString(want)+" but got: "+err.Error())
+				problems = append(problems, "expected compiler error "+toString(want)+" but got: "+err.Error())
 			}
 		}
 
-		return found
+		return problems
 	}
 
 	stdout := &bytes.Buffer{}
 	err = virtualmachine.New(1024*1024, &bytes.Buffer{}, stdout, io.Discard).Execute(byteCode)
 
-	return result{problems: append(checkError(expected.Execution.Errors, err), checkOutput(expected, stdout.String())...)}
+	return append(checkError(expected.Execution.Errors, err), checkOutput(expected, stdout.String())...)
 }
 
 func checkError(expected []runtimeError, err error) []string {

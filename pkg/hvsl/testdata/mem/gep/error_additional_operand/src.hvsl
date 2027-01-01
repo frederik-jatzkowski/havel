@@ -1,0 +1,4 @@
+func main() {
+    let x u8;
+    mem.gep(mem.ptr(x)[literal.uint(0, 64)], x);
+}

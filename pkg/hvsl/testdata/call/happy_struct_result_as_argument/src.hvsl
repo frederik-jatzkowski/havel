@@ -1,0 +1,22 @@
+func main() {
+    // The result of each inner call must survive the next call of the same function.
+    let p Pair;
+    mem.store(mem.ptr(p), call.local.join(call.local.make(literal.uint(1, 8)), call.local.join(call.local.make(literal.uint(2, 8)), call.local.make(literal.uint(3, 8)))));
+    debug.dump(mem.load(mem.gep(mem.ptr(p).a)));
+    debug.dump(mem.load(mem.gep(mem.ptr(p).b)));
+}
+
+type Pair struct { a u8, b u16 }
+
+func make(n u8) -> Pair {
+    let p Pair;
+    mem.store(mem.gep(mem.ptr(p).a), n);
+    mem.store(mem.gep(mem.ptr(p).b), literal.uint(1000, 16));
+    return p;
+}
+
+func join(x Pair, y Pair) -> Pair {
+    mem.store(mem.gep(mem.ptr(x).a), alu.add(alu.mul(mem.load(mem.gep(mem.ptr(x).a)), literal.uint(10, 8)), mem.load(mem.gep(mem.ptr(y).a))));
+    mem.store(mem.gep(mem.ptr(x).b), alu.add(mem.load(mem.gep(mem.ptr(x).b)), mem.load(mem.gep(mem.ptr(y).b))));
+    return x;
+}

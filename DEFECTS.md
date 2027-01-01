@@ -9,35 +9,9 @@ This file lists where the implementation departs from the specifications:
 
 An entry should be removed when the defect is fixed.
 
-## HVSL compiler
-
-These defects are in `pkg/hvsl`. The fixtures that fail because of them are listed in `pkg/hvsl/compiler_test.go`.
-
-| ID | Specified | Actual | Location |
-| --- | --- | --- | --- |
-| HVSL-1 | Programs are lowered to HVIL | Not implemented. The compiler stops after resolving names and types. | `program/program.go` |
-| HVSL-2 | `main` exists and has no parameters and no result | Not checked | `program/program.go` |
-| HVSL-3 | The end of a function with a result must not be reachable | Not checked | `functions/function.go` |
-| HVSL-4 | The number of arguments equals the number of parameters | Missing arguments are accepted, and additional ones cause a panic | `call/local.go` |
-| HVSL-5 | The body of an `if`, `else` or `for` has its own scope | All variables of a function share one scope. They are visible after the body, and equal names in separate or nested bodies are rejected. | `controlflow` |
-| HVSL-6 | The condition of a `for` has type `bool` | Not checked | `controlflow/for.go` |
-| HVSL-7 | The step of a `for` is an expression or `debug.dump` | `let` and `return` are accepted | `controlflow/for.go` |
-| HVSL-8 | `debug.dump` takes neither a struct nor an expression without a value | Not checked | `debug/dump.go` |
-| HVSL-9 | `return` has no expression in a function without a result | An expression without a value is accepted | `statements/return.go` |
-| HVSL-10 | The value of `literal.uint` must fit in its type | Not checked | `literal/uint.go` |
-| HVSL-11 | Leading zeros have no effect | The number is read as octal. `010` is 8, and `09` is an error. | `literal/uint.go` |
-| HVSL-12 | The name of a type cannot be used as a value | It is accepted | `mem/ident.go` |
-| HVSL-13 | A struct cannot contain itself as a value | Not checked | `types/struct.go` |
-| HVSL-14 | Identifiers may contain keywords | An identifier that starts with a keyword, such as `format`, is split into two tokens | `token/tokenizer.go` |
-| HVSL-15 | A comment may end at the end of the file | It is a syntax error without a line break | `token/tokenizer.go` |
-| HVSL-16 | Errors state their position | Missing for numbers that are too big | `literal/uint.go` |
-| HVSL-17 | `mem.alloc` can take a number of elements, `mem.gep` can take an index, and `mem.free` and `mem.cast` exist | Not implemented. All four are syntax errors. | `mem`, `token/tokenizer.go` |
-| HVSL-18 | Errors about a name are reported at the name | An unknown field is reported at `gep`, and an unknown type after `*` at the `*` | `mem/gep.go`, `types/type_name.go` |
-| HVSL-19 | Syntax errors are reported at the first token that does not fit | The position can be too early, such as at the start of the statement | `pass/parser` |
-
 ## Old HVIL compiler
 
-These defects are in `pkg/hvil`, which HVSL and `havel hvil dump` still use. They will not be fixed there. The compiler in `internal/hvil` does not have them. The fixtures that fail because of them are listed in `pkg/hvil/compiler_test.go`.
+These defects are in `pkg/hvil`, which only `havel hvil dump` still uses. They will not be fixed there. The compiler in `internal/hvil` does not have them. The fixtures that fail because of them are listed in `pkg/hvil/compiler_test.go`.
 
 ### Wrong results
 
@@ -98,4 +72,3 @@ These defects are in `pkg/architecture/virtualmachine/assembly`, which only the 
 | ID | Defect |
 | --- | --- |
 | TEST-2 | The HVIL tokenizer test expects a `=>` token that is not part of the language |
-| TEST-3 | The tokenizer test in `pkg/hvsl` does not compile, because it imports an internal package of `pkg/hvil` |

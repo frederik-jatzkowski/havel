@@ -1,0 +1,4 @@
+func main() {
+    let x u8;
+    mem.alloc(u8, literal.uint(1, 64), literal.uint(1, 64));
+}

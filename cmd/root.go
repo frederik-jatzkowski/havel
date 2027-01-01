@@ -14,6 +14,7 @@ func Execute() {
 
 	cmd.AddCommand(NewAsmCmd())
 	cmd.AddCommand(NewHvilCmd())
+	cmd.AddCommand(NewHvslCmd())
 
 	if err := cmd.Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
