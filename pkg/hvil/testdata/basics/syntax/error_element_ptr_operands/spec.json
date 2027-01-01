@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "7:24",
-        "message": "wrong operands for mem.element_ptr: expected (value, type, number or value) and optionally self but got (value, number)",
-        "old_compiler": "src.hvil:7:40: unexpected token \")\" (expected \"byte\")"
+        "message": "wrong operands for mem.element_ptr: expected (value, type, number or value) and optionally self but got (value, number)"
       }
     ]
   }

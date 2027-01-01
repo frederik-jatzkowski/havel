@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "3:19",
-        "message": "an initializer cannot use the address of a field",
-        "old_compiler": "src.hvil:3:24: unexpected token \"[\" (expected \")\")"
+        "message": "an initializer cannot use the address of a field"
       }
     ]
   }

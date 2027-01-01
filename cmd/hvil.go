@@ -9,7 +9,6 @@ func NewHvilCmd() *cobra.Command {
 	}
 
 	cmd.AddCommand(NewHvilAsmCmd())
-	cmd.AddCommand(NewHvilDumpCmd())
 	cmd.AddCommand(NewHvilInspectCmd())
 	cmd.AddCommand(NewHvilRunCmd())
 

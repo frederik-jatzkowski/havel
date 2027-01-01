@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "5:23",
-        "message": "unexpected DotToken",
-        "old_compiler": "unexpected token \"never_a_prefix\" (expected \"}\" Terminator \";\")"
+        "message": "unexpected DotToken"
       }
     ]
   }

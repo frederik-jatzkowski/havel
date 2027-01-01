@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "5:20",
-        "message": "unexpected DollarToken",
-        "old_compiler": "src.hvil:5:20: unexpected token \"$\" (expected \"(\" MemoryRead \")\")"
+        "message": "unexpected DollarToken"
       }
     ]
   }

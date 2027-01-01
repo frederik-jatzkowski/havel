@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "5:14",
-        "message": "function parameter 0 mismatch: expected 2 byte, got 1 byte",
-        "old_compiler": "src.hvil:5:14 function parameter 0 mismatch: expected 1 byte, got 2 byte"
+        "message": "function parameter 0 mismatch: expected 2 byte, got 1 byte"
       }
     ]
   },

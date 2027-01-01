@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "8:24",
-        "message": "mem.ptr needs a variable, because registers have no address",
-        "old_compiler": "src.hvil:8:28: unexpected token \"$\" (expected VarRead \")\")"
+        "message": "mem.ptr needs a variable, because registers have no address"
       }
     ]
   }

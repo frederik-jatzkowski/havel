@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "6:6",
-        "message": "unexpected ReturnToken",
-        "old_compiler": "unexpected token \"return\" (expected \"}\" Terminator \";\")"
+        "message": "unexpected ReturnToken"
       }
     ]
   }

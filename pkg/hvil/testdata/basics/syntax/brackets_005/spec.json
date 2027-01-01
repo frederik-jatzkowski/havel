@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "4:9",
-        "message": "unexpected DollarToken",
-        "old_compiler": "unexpected token \"$\" (expected \"{\" Instruction* \"}\" Terminator \";\")"
+        "message": "unexpected DollarToken"
       }
     ]
   }

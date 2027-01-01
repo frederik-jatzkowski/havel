@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "7:27",
-        "message": "wrong operands for alu.move: expected (value) but got (number)",
-        "old_compiler": "src.hvil:7:32: unexpected token \"1\" (expected MemoryRead \")\")"
+        "message": "wrong operands for alu.move: expected (value) but got (number)"
       }
     ]
   }

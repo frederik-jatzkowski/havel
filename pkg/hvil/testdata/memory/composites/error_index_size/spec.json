@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "9:55",
-        "message": "index must be 8 byte but was 4 byte",
-        "old_compiler": "src.hvil:9:55 expected 8 bytes, got 4"
+        "message": "index must be 8 byte but was 4 byte"
       }
     ]
   }

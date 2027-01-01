@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "7:1",
-        "message": "unexpected end of input",
-        "old_compiler": "src.hvil:7:1: unexpected token \"<EOF>\" (expected \"}\")"
+        "message": "unexpected end of input"
       }
     ]
   }

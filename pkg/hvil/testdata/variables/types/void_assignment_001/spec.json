@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "9:19",
-        "message": "cannot assign void to 4 byte",
-        "old_compiler": "cannot assign void to 4 byte"
+        "message": "cannot assign void to 4 byte"
       }
     ]
   }

@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "5:20",
-        "message": "unresolved name \"m\"",
-        "old_compiler": "src.hvil:5:20 register 'm' not found"
+        "message": "unresolved name \"m\""
       }
     ]
   }

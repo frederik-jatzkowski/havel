@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "2:10",
-        "message": "unexpected RParenToken",
-        "old_compiler": "src.hvil:2:10: unexpected token"
+        "message": "unexpected RParenToken"
       }
     ]
   }

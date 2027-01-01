@@ -10,11 +10,9 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strings"
 	"testing"
 
-	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/frederik-jatzkowski/havel/pkg/architecture/virtualmachine"
@@ -28,8 +26,6 @@ type compilerError struct {
 	Contains string `json:"contains"`
 	Position string `json:"position"`
 	Message  string `json:"message"`
-	// OldCompiler is what the old HVIL compiler reports instead.
-	OldCompiler string `json:"old_compiler"`
 }
 
 type runtimeError struct {
@@ -72,33 +68,6 @@ func run(t *testing.T, root, file string, compile Compile, reported func(compile
 	}
 }
 
-// RunOld is Run for the old HVIL compiler. The known failures must fail, so that the list stays correct.
-func RunOld(t *testing.T, root, file string, knownFailures []string, compile Compile) {
-	t.Helper()
-
-	directories := Directories(t, root, file)
-	for _, directory := range knownFailures {
-		require.Contains(t, directories, directory, "a known failure does not exist")
-	}
-
-	for _, directory := range directories {
-		t.Run(directory, func(t *testing.T) {
-			t.Parallel()
-
-			problems := check(t, filepath.Join(root, directory), file, compile, compilerError.reportedByOld)
-			if slices.Contains(knownFailures, directory) {
-				assert.NotEmpty(t, problems, "the fixture passes and is no longer a known failure")
-
-				return
-			}
-
-			for _, problem := range problems {
-				t.Error(problem)
-			}
-		})
-	}
-}
-
 // Directories returns the directories below root that contain the file. Their paths are relative and use slashes.
 func Directories(t *testing.T, root, file string) []string {
 	t.Helper()
@@ -130,14 +99,6 @@ func (e compilerError) reportedBy(file string, err error) bool {
 	_, message, hasStage := strings.Cut(rest, ": ")
 
 	return found && hasStage && message == e.Message
-}
-
-func (e compilerError) reportedByOld(file string, err error) bool {
-	if e.OldCompiler != "" {
-		return strings.Contains(err.Error(), e.OldCompiler)
-	}
-
-	return strings.Contains(err.Error(), file+":"+e.Position+" "+e.Message)
 }
 
 // reportedAt reports whether the error starts with the expected position, whatever its message is.

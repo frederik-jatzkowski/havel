@@ -2,7 +2,7 @@
 
 Havel assembly is the symbolic form of [bytecode](../../../../pkg/architecture/virtualmachine/SPEC.md). It adds labels to the VM instructions and handles their encoding. The assembler takes a text file or an AST from a compiler, and both get the same checks.
 
-The old HVIL compiler in `pkg/hvil` still uses the package `pkg/architecture/virtualmachine/assembly`. Its departures from this document are listed in [DEFECTS.md](../../../../DEFECTS.md).
+Places where the implementation departs from this document are listed in [DEFECTS.md](../../../../DEFECTS.md).
 
 ## 1. Program
 

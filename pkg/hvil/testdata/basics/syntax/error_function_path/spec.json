@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "7:28",
-        "message": "call.ptr needs the name of a function",
-        "old_compiler": "src.hvil:7:33: unexpected token \"[\" (expected \")\")"
+        "message": "call.ptr needs the name of a function"
       }
     ]
   }

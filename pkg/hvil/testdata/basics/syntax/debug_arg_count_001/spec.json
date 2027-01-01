@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "5:15",
-        "message": "wrong operands for debug.dump: expected (value) but got (value, value)",
-        "old_compiler": "src.hvil:5:22: unexpected token \",\" (expected \")\")"
+        "message": "wrong operands for debug.dump: expected (value) but got (value, value)"
       }
     ]
   }

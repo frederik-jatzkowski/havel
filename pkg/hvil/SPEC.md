@@ -3,13 +3,11 @@
 HVIL is the statically typed, block-structured intermediate language of the Havel compiler toolchain.
 This document defines the correct behavior of HVIL programs and of the compiler in `internal/hvil` and `internal/compiler/hvilvm`.
 
-The old compiler in `pkg/hvil` is only used by `havel hvil dump`. Its departures from this document are listed in [DEFECTS.md](../../DEFECTS.md).
-
 Related documents:
 
 - [Bytecode VM specification](../architecture/virtualmachine/SPEC.md): the machine that executes compiled programs
 - [Assembly specification](../../internal/backend/virtualmachine/assembly/SPEC.md): the output of the compiler
-- [Defects](../../DEFECTS.md): places where an implementation departs from these specifications
+- [Defects](../../DEFECTS.md): places where the implementation departs from these specifications
 
 ## Contents
 

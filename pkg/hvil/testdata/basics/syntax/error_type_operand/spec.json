@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "7:15",
-        "message": "wrong operands for debug.dump: expected (value) but got (type)",
-        "old_compiler": "src.hvil:7:20 variable 'ref' not found"
+        "message": "wrong operands for debug.dump: expected (value) but got (type)"
       }
     ]
   }

@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "3:23",
-        "message": "cannot assign scalar literal to func()",
-        "old_compiler": "src.hvil:3:23 cannot assign scalar literal to  func()"
+        "message": "cannot assign scalar literal to func()"
       }
     ]
   }

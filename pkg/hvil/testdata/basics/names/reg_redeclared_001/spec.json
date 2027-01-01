@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "5:9",
-        "message": "duplicate declaration \"n\"",
-        "old_compiler": "src.hvil:5:9 register 'n' is redeclared"
+        "message": "duplicate declaration \"n\""
       }
     ]
   }

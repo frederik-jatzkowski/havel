@@ -38,12 +38,10 @@ HVIL text -> CST -----------------------+
 Other locations:
 
 - `cmd`: the `havel` command
-- `pkg/tool`: helpers shared by the compilers (syntax tree nodes, scopes, context)
 - `internal/backend/<target>`: everything that belongs to one target. The bytecode VM is the only target so far.
 - `internal/build`: settings, diagnostics and source spans that all Gosetta pipelines share
 - `internal/hviltest`: runner for the HVSL, HVIL and assembly test fixtures
-- `pkg/hvil`: the old HVIL compiler. Only `havel hvil dump` still uses it. Do not extend it or fix its defects.
-- `pkg/architecture/virtualmachine/assembly`: the old assembler, which only the old HVIL compiler uses. Do not extend it.
+- `pkg/hvsl` and `pkg/hvil`: the specifications and test fixtures of both languages
 
 New code goes into `internal`, because no other module imports Havel.
 
@@ -95,14 +93,13 @@ go run . hvsl inspect <file.hvsl>  # list the passes of the HVSL compiler and th
 go run . hvil run <file.hvil>      # compile and execute a program
 go run . hvil asm <file.hvil>      # print the assembly of a program
 go run . hvil inspect <file.hvil>  # list the passes of the HVIL compiler and their results
-go run . hvil dump <directory>     # write <file>.ast.json next to each .hvil file (old compiler)
 ```
 
-Some tests are known to fail. They are listed in `DEFECTS.md`.
+All tests must pass. `.github/workflows/test.yml` runs them on Linux and Windows.
 
 ### HVIL fixtures
 
-Each directory in `pkg/hvil/testdata` with a `src.hvil` file is a test. Both HVIL compilers run it. Its `spec.json` lists the output lines and the expected errors. A compiler error consists of a `position` and a `message`, which must match exactly. If the old compiler words the error differently, `old_compiler` contains a part of its text. Names start with `happy_` or `error_`, followed by a number or a short description, except for complete programs. Add fixtures for every change in behavior. See the [guidelines for `alu` operations](pkg/hvil/testdata/alu/README.md).
+Each directory in `pkg/hvil/testdata` with a `src.hvil` file is a test. Its `spec.json` lists the output lines and the expected errors. A compiler error consists of a `position` and a `message`, which must match exactly. Names start with `happy_` or `error_`, followed by a number or a short description, except for complete programs. Add fixtures for every change in behavior. See the [guidelines for `alu` operations](pkg/hvil/testdata/alu/README.md).
 
 ### HVSL fixtures
 

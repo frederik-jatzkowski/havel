@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "4:27",
-        "message": "wrong operands for alu.move: expected (value) but got (value, value)",
-        "old_compiler": "src.hvil:4:34: unexpected token"
+        "message": "wrong operands for alu.move: expected (value) but got (value, value)"
       }
     ]
   }

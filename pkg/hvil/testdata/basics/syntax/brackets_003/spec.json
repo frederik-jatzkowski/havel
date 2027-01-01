@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "5:22",
-        "message": "unexpected SemicolonToken",
-        "old_compiler": "src.hvil:5:22: unexpected token \";\" (expected \")\")"
+        "message": "unexpected SemicolonToken"
       }
     ]
   }

@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "7:9",
-        "message": "4 byte has no fields",
-        "old_compiler": "src.hvil:7:9 cannot dereference into *types.Scalar"
+        "message": "4 byte has no fields"
       }
     ]
   }

@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "10:12",
-        "message": "unresolved name \"invalid\"",
-        "old_compiler": "src.hvil:10:7 block 'invalid' not found"
+        "message": "unresolved name \"invalid\""
       }
     ]
   },

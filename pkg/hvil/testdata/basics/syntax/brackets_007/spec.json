@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "2:12",
-        "message": "unexpected LBraceToken",
-        "old_compiler": "src.hvil:2:12: unexpected token"
+        "message": "unexpected LBraceToken"
       }
     ]
   }

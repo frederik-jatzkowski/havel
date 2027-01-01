@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "7:14",
-        "message": "call.dyn needs a register or variable with a function pointer",
-        "old_compiler": "src.hvil:7:17: unexpected token \"(\" (expected \".\" MemoryRead \"(\" List[github.com/frederik-jatzkowski/havel/pkg/hvil/program/function/block/instruction.MemoryRead] \")\")"
+        "message": "call.dyn needs a register or variable with a function pointer"
       }
     ]
   }

@@ -12,10 +12,6 @@ const (
 )
 
 func (r R) String() string {
-	return r.RegisterName()
-}
-
-func (r R) RegisterName() string {
 	switch r {
 	case PC:
 		return "pc"

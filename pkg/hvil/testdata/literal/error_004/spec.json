@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "4:23",
-        "message": "value out of range: 0b10000000000000000000000000000000000000000000000000000000000000000 does not fit in 64 bits",
-        "old_compiler": "value out of range"
+        "message": "value out of range: 0b10000000000000000000000000000000000000000000000000000000000000000 does not fit in 64 bits"
       }
     ]
   }

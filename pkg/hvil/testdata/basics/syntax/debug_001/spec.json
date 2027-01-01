@@ -3,8 +3,7 @@
     "errors": [
       {
         "position": "5:15",
-        "message": "unknown operation debug.never_a_debug_operation",
-        "old_compiler": "src.hvil:5:15: unexpected token \"never_a_debug_operation\" (expected Operation)"
+        "message": "unknown operation debug.never_a_debug_operation"
       }
     ]
   }
