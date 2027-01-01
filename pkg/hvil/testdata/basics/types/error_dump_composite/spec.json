@@ -1,0 +1,10 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "7:20",
+        "message": "cannot use composite type { 1 byte } as a value"
+      }
+    ]
+  }
+}

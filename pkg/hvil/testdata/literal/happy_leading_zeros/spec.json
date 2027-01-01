@@ -1,0 +1,13 @@
+{
+  "compiler": {
+    "errors": []
+  },
+  "execution": {
+    "stdout_lines": [
+      "src.hvil:7:15 register content: 10",
+      "src.hvil:8:15 register content: 9",
+      "src.hvil:9:15 register content: 15",
+      "src.hvil:10:15 register content: 3"
+    ]
+  }
+}

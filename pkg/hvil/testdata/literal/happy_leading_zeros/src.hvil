@@ -1,0 +1,12 @@
+func main() {
+    block entry {
+        $a : 1 byte = 010;
+        $b : 1 byte = 09;
+        $c : 1 byte = 0x0f;
+        $d : 1 byte = 0b0011;
+        debug.dump($a);
+        debug.dump($b);
+        debug.dump($c);
+        debug.dump($d);
+    } return;
+}

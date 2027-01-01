@@ -1,0 +1,124 @@
+func main() {
+    declare (
+        c0 : {},
+        c1 : { 1 byte },
+        c2 : { 1 byte, 1 byte },
+        c3 : { 1 byte, 2 byte },
+        c4 : { 2 byte, 2 byte },
+        c5 : { 1 byte, 4 byte },
+        c6 : { 4 byte, 2 byte },
+        c7 : { 1 byte, 2 byte, 4 byte },
+        c8 : { 4 byte, 4 byte },
+        c9 : { 8 byte, 1 byte }
+    );
+
+    block entry {
+        c1[0] = 10;
+        c2[0] = 20;
+        c2[1] = 21;
+        c3[0] = 30;
+        c3[1] = 31;
+        c4[0] = 40;
+        c4[1] = 41;
+        c5[0] = 50;
+        c5[1] = 51;
+        c6[0] = 60;
+        c6[1] = 61;
+        c7[0] = 70;
+        c7[1] = 71;
+        c7[2] = 72;
+        c8[0] = 80;
+        c8[1] = 81;
+        c9[0] = 90;
+        c9[1] = 91;
+        $last : 1 byte = 99;
+        call.local.size_0(c0, $last);
+        call.local.size_1(c1, $last);
+        call.local.size_2(c2, $last);
+        call.local.size_3(c3, $last);
+        call.local.size_4(c4, $last);
+        call.local.size_5(c5, $last);
+        call.local.size_6(c6, $last);
+        call.local.size_7(c7, $last);
+        call.local.size_8(c8, $last);
+        call.local.size_9(c9, $last);
+    } return;
+}
+
+func size_0(c : {}, last : 1 byte) {
+    block entry {
+        debug.dump(last);
+    } return;
+}
+
+func size_1(c : { 1 byte }, last : 1 byte) {
+    block entry {
+        debug.dump(c[0]);
+        debug.dump(last);
+    } return;
+}
+
+func size_2(c : { 1 byte, 1 byte }, last : 1 byte) {
+    block entry {
+        debug.dump(c[0]);
+        debug.dump(c[1]);
+        debug.dump(last);
+    } return;
+}
+
+func size_3(c : { 1 byte, 2 byte }, last : 1 byte) {
+    block entry {
+        debug.dump(c[0]);
+        debug.dump(c[1]);
+        debug.dump(last);
+    } return;
+}
+
+func size_4(c : { 2 byte, 2 byte }, last : 1 byte) {
+    block entry {
+        debug.dump(c[0]);
+        debug.dump(c[1]);
+        debug.dump(last);
+    } return;
+}
+
+func size_5(c : { 1 byte, 4 byte }, last : 1 byte) {
+    block entry {
+        debug.dump(c[0]);
+        debug.dump(c[1]);
+        debug.dump(last);
+    } return;
+}
+
+func size_6(c : { 4 byte, 2 byte }, last : 1 byte) {
+    block entry {
+        debug.dump(c[0]);
+        debug.dump(c[1]);
+        debug.dump(last);
+    } return;
+}
+
+func size_7(c : { 1 byte, 2 byte, 4 byte }, last : 1 byte) {
+    block entry {
+        debug.dump(c[0]);
+        debug.dump(c[1]);
+        debug.dump(c[2]);
+        debug.dump(last);
+    } return;
+}
+
+func size_8(c : { 4 byte, 4 byte }, last : 1 byte) {
+    block entry {
+        debug.dump(c[0]);
+        debug.dump(c[1]);
+        debug.dump(last);
+    } return;
+}
+
+func size_9(c : { 8 byte, 1 byte }, last : 1 byte) {
+    block entry {
+        debug.dump(c[0]);
+        debug.dump(c[1]);
+        debug.dump(last);
+    } return;
+}

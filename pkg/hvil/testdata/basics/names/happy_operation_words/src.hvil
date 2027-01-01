@@ -1,0 +1,18 @@
+func main() {
+    declare (
+        load : 1 byte
+    );
+
+    block entry {
+        load = 1;
+        $ptr : 1 byte = alu.move(load);
+        $dump : 1 byte = alu.add_u($ptr, load);
+        call.local.local($dump);
+    } return;
+}
+
+func local(add_u : 1 byte) {
+    block entry {
+        debug.dump(add_u);
+    } return;
+}

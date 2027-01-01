@@ -1,0 +1,10 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "3:23",
+        "message": "value out of range: 18446744073709551616 does not fit in 64 bits"
+      }
+    ]
+  }
+}

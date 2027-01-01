@@ -19,20 +19,21 @@ import (
 
 // Assemble assembles the text of a file. The path is only used for positions.
 func Assemble(path string, content []byte) (*bytecode.P, error) {
-	return finish(text.Run(build.Settings{}, lean.ByteArrayFromBytes(content)), build.NewSource(path, content))
+	return Finish(text.Run(build.Settings{}, lean.ByteArrayFromBytes(content)), build.NewSource(path, content))
 }
 
 // Inspect assembles like Assemble and passes the result of every pass to observe.
 func Inspect(path string, content []byte, observe inspect.Observer) (*bytecode.P, error) {
-	return finish(textinspect.Run(build.Settings{}, lean.ByteArrayFromBytes(content), observe), build.NewSource(path, content))
+	return Finish(textinspect.Run(build.Settings{}, lean.ByteArrayFromBytes(content), observe), build.NewSource(path, content))
 }
 
 // AssembleAST assembles a program that a compiler produced. Its spans refer to the given source.
 func AssembleAST(program ast.Program, source build.Source) (*bytecode.P, error) {
-	return finish(core.Run(build.Settings{}, program), source)
+	return Finish(core.Run(build.Settings{}, program), source)
 }
 
-func finish(result lean.Result[image.Image, build.Diagnostics], source build.Source) (*bytecode.P, error) {
+// Finish converts the result of a pipeline that ends with the core of the assembler.
+func Finish(result lean.Result[image.Image, build.Diagnostics], source build.Source) (*bytecode.P, error) {
 	if result.IsErr() {
 		return nil, source.Error(result.Error().Get())
 	}

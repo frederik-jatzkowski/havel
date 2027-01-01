@@ -2,7 +2,8 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:5:27 invalid target type: wants to assign 1 byte to 4 byte"
+        "position": "5:27",
+        "message": "invalid target type: wants to assign 1 byte to 4 byte"
       }
     ]
   }

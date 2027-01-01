@@ -1,0 +1,7 @@
+declare (
+    f : func(1 byte) = call.ptr(main)
+);
+
+func main() {
+    block entry {} return;
+}

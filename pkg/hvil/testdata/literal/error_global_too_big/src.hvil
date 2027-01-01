@@ -1,0 +1,7 @@
+declare (
+    x : 1 byte = 256
+);
+
+func main() {
+    block entry {} return;
+}

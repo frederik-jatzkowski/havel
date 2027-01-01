@@ -1,0 +1,10 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "3:13",
+        "message": "invalid scalar size: 3 byte"
+      }
+    ]
+  }
+}

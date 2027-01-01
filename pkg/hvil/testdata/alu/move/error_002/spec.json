@@ -2,7 +2,9 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:4:34: unexpected token"
+        "position": "4:27",
+        "message": "wrong operands for alu.move: expected (value) but got (value, value)",
+        "old_compiler": "src.hvil:4:34: unexpected token"
       }
     ]
   }

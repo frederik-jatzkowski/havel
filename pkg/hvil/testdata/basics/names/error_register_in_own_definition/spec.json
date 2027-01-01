@@ -1,0 +1,10 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "3:32",
+        "message": "unresolved name \"a\""
+      }
+    ]
+  }
+}

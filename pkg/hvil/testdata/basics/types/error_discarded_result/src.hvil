@@ -1,0 +1,6 @@
+func main() {
+    block entry {
+        $a : 1 byte = 1;
+        alu.add_u($a, $a);
+    } return;
+}

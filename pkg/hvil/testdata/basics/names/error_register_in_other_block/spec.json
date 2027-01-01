@@ -1,0 +1,11 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "7:20",
+        "message": "unresolved name \"a\"",
+        "old_compiler": "src.hvil:7:20 register 'a' not found"
+      }
+    ]
+  }
+}

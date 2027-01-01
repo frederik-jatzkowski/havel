@@ -1,0 +1,10 @@
+func main() {
+    declare (
+        c : { 1 byte },
+        n : 1 byte
+    );
+
+    block entry {
+        $r : 1 byte = alu.eq(c, n);
+    } return;
+}

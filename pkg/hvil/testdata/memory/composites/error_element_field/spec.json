@@ -1,0 +1,10 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "8:28",
+        "message": "{ 8 byte, 2 byte } has no field 2"
+      }
+    ]
+  }
+}

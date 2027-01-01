@@ -1,0 +1,11 @@
+func main() {
+    block entry {} return;
+}
+
+func a() {
+    block entry {} return;
+}
+
+func a() {
+    block entry {} return;
+}

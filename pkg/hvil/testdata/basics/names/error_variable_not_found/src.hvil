@@ -1,0 +1,5 @@
+func main() {
+    block entry {
+        debug.dump(x);
+    } return;
+}

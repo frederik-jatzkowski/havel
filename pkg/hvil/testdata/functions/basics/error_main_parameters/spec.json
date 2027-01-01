@@ -1,0 +1,10 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "1:1",
+        "message": "main must not have parameters"
+      }
+    ]
+  }
+}

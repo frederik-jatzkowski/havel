@@ -1,0 +1,19 @@
+func main() {
+    block entry {
+        $a : 1 byte = 1;
+        $b : 2 byte = 700;
+        $f : func(1 byte, 2 byte) = call.ptr(show);
+        call.dyn.$f($a, $b);
+        call.dyn.$f($a, $b);
+        debug.dump($b);
+        debug.dump($a);
+    } return;
+}
+
+func show(a : 1 byte, b : 2 byte) {
+    block entry {
+        $x : 1 byte = alu.add_u(a, a);
+        debug.dump($x);
+        debug.dump(b);
+    } return;
+}

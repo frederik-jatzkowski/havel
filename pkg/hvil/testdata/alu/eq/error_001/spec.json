@@ -2,7 +2,8 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:5:27 unequally sized parameters 4 byte and 2 byte"
+        "position": "5:27",
+        "message": "unequally sized parameters 4 byte and 2 byte"
       }
     ]
   }

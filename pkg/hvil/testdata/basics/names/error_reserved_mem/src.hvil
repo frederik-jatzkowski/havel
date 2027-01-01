@@ -1,0 +1,8 @@
+func main() {
+    declare (
+        mem : 1 byte
+    );
+
+    block entry {
+    } return;
+}

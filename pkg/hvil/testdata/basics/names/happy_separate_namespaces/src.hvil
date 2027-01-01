@@ -1,0 +1,22 @@
+declare (
+    main : 2 byte = 700
+);
+
+func main() {
+    declare (
+        main : 1 byte
+    );
+
+    block entry {
+        main = 3;
+        $main : 1 byte = alu.move(main);
+        debug.dump($main);
+        call.local.show();
+    } return;
+}
+
+func show() {
+    block entry {
+        debug.dump(main);
+    } return;
+}

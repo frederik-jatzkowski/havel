@@ -1,0 +1,10 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "5:20",
+        "message": "duplicate declaration \"a\""
+      }
+    ]
+  }
+}

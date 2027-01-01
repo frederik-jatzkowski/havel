@@ -1,0 +1,13 @@
+func main() {
+    declare (
+        x : { 1 byte }
+    );
+
+    block entry {
+        x[0] = 4;
+        $ a : 1 byte = alu . move ( x
+            [ 0 ] );
+        debug // comment
+            . dump ( $ a );
+    } return;
+}

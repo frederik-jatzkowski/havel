@@ -1,13 +1,15 @@
 # Havel Intermediate Language (HVIL) Specification
 
 HVIL is the statically typed, block-structured intermediate language of the Havel compiler toolchain.
-This document defines the correct behavior of HVIL programs and of the compiler in `pkg/hvil`.
+This document defines the correct behavior of HVIL programs and of the compiler in `internal/hvil` and `internal/compiler/hvilvm`.
+
+The old compiler in `pkg/hvil` is kept until HVSL no longer needs it. Its departures from this document are listed in [DEFECTS.md](../../DEFECTS.md).
 
 Related documents:
 
 - [Bytecode VM specification](../architecture/virtualmachine/SPEC.md): the machine that executes compiled programs
 - [Assembly specification](../../internal/backend/virtualmachine/assembly/SPEC.md): the output of the compiler
-- [Defects](../../DEFECTS.md): places where the implementation departs from these specifications
+- [Defects](../../DEFECTS.md): places where an implementation departs from these specifications
 
 ## Contents
 
@@ -60,7 +62,7 @@ Source text is split into the following tokens. At each position the longest mat
 | --- | --- |
 | Comment | `//` up to the end of the line or file |
 | Whitespace | `[ \t\n\r]+` |
-| Keyword | `func\|declare\|block\|return\|if\|then\|else\|goto` |
+| Keyword | `func\|declare\|block\|return\|if\|then\|else\|goto\|mem\|alu\|call\|debug\|byte\|ref\|self` |
 | Number | `(0b[10]+)\|0x[0-9a-f]+\|[0-9]+` |
 | Identifier | `[a-z][_a-z0-9]*` |
 | Special | `( ) [ ] { } : , ; $ = .` |
@@ -69,7 +71,7 @@ Comments and whitespace are discarded. Whitespace may appear between any two tok
 
 - **Comments** run to the end of the line or file. There are no block comments.
 - **Identifiers** are lowercase and start with a letter. Keywords are reserved and cannot be used as identifiers, but an identifier may contain one, as in `iffy` or `do_return`.
-- **Contextual words** such as `byte`, `ref`, `self`, `alu`, `mem`, `call` and `debug` are ordinary identifiers and may be used as names.
+- **Operations** such as `ptr`, `load`, `local` and `add_u` are ordinary identifiers and may be used as names. Only the families `mem`, `alu`, `call` and `debug` are keywords.
 - **Numbers** are unsigned and must fit in 64 bits. They are binary (`0b101`), lowercase hexadecimal (`0xff`), or decimal (`42`). Leading zeros have no effect. There are no negative numbers, digit separators or suffixes.
 
 ## 3. Grammar
@@ -133,6 +135,17 @@ call_op      = "local" "." IDENT "(" [ reads ] ")"
              | "ptr" "(" IDENT ")" ;
 reads        = read { "," read } ;
 ```
+
+The parser accepts more than this grammar. It reads every operation in one general form:
+
+```ebnf
+operation = NUMBER
+          | family "." IDENT [ "." read ] "(" [ argument { "," argument } ] ")" ;
+family    = "mem" | "alu" | "call" | "debug" ;
+argument  = read | type | NUMBER | "self" { "[" NUMBER "]" } ;
+```
+
+The next step chooses the operation by its name. It reports unknown operations, and operands that don't fit the operation, at the position of the name.
 
 Trailing commas are not allowed. Operands are always registers or variables: a literal cannot be an operand and must first be assigned to one. The only numbers inside operations are field indices and the constant index of `mem.element_ptr`.
 
@@ -233,7 +246,7 @@ There are four separate namespaces, so a function, a block, a variable and a reg
 
 A register is defined by the assignment that declares it, `$n : 4 byte = ...;`, and always carries its type at that point. Each register is assigned exactly once, and the name must be unique within its block. Its type may be any type except a composite.
 
-There is no limit on the number of registers in a block. The compiler spills to the stack when hardware registers run out. Registers keep their values across calls.
+There is no limit on the number of registers in a block. Registers that don't fit into hardware registers are kept in the stack frame. Registers keep their values across calls.
 
 ### 7.2 Variables
 
@@ -472,15 +485,25 @@ A runtime error stops the program. The VM prints the cause and a trace of source
 
 ## 11. Compilation and limits
 
-`Compiler.Compile` runs these steps and stops at the first error:
+A program passes through these representations. The compiler stops at the first error.
 
-1. Parsing
-2. Name resolution, including field paths of variables and the existence of `main` and `entry`
-3. Type checking
-4. Usage statistics and liveness
-5. Assignment of stack and static addresses
+| Representation | Package | Contents |
+| --- | --- | --- |
+| CST | `internal/hvil/cst` | The form of the text |
+| AST | `internal/hvil/ast` | One node for each operation. Other compilers can start here. |
+| Typed tree | `internal/hvil/typed` | Names are resolved, types are checked, field paths are offsets |
+| MIR | `internal/hvil/mir` | Simple instructions on virtual registers, with explicit loads and stores |
 
-`GenerateVirtualMachineAssembly` then allocates registers and emits assembly, and `Assemble` turns that into bytecode. Every error states its position as `file:line:column`.
+MIR is the last representation that is independent of a target. Each backend has its own lowering from it. The backend for the bytecode VM chooses registers, lays out the frames and generates [assembly](../../internal/backend/virtualmachine/assembly/SPEC.md).
+
+| Go function in `internal/compiler/hvilvm` | Input |
+| --- | --- |
+| `Compile(path, content)` | Text |
+| `CompileAST(program, source)` | An `ast.Program`, whose spans refer to `source` |
+| `Assembly(path, content)` | Text. Returns the assembly instead of bytecode. |
+| `Inspect(path, content, observe)` | Text. Reports the result of every pass. |
+
+An AST gets the same checks as text, except for those of the notation. Every error states its position as `file:line:column`, if the node has a span.
 
 The target imposes these limits. Exceeding one is a compile error, except for the number of hardware registers.
 
@@ -489,4 +512,4 @@ The target imposes these limits. Exceeding one is a compile error, except for th
 | Offset of a variable or spilled register in its frame, or of a global in static data | 65535 |
 | Frame size of a function that makes calls | 65535 bytes |
 | Distance of a jump | -32768 to 32767 instruction words |
-| Hardware registers for HVIL registers | 8 per block, then spilling |
+| Hardware registers for HVIL registers | 8 at the same time, then spilling |

@@ -1,0 +1,10 @@
+func main() {
+    declare (
+        c : { 1 byte }
+    );
+
+    block entry {
+        $p : ref = mem.ptr(c);
+        mem.store($p, c);
+    } return;
+}

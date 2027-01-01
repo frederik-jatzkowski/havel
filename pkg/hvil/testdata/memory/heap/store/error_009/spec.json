@@ -2,7 +2,8 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:6:27 cannot assign void to ref"
+        "position": "6:27",
+        "message": "cannot assign void to ref"
       }
     ]
   }

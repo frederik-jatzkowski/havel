@@ -8,7 +8,9 @@ This file lists where the implementation departs from the specifications:
 
 An entry should be removed when the defect is fixed.
 
-## HVIL compiler
+## Old HVIL compiler
+
+These defects are in `pkg/hvil`, which HVSL and `havel hvil dump` still use. They will not be fixed there. The compiler in `internal/hvil` does not have them. The fixtures that fail because of them are listed in `pkg/hvil/compiler_test.go`.
 
 ### Wrong results
 
@@ -30,6 +32,8 @@ An entry should be removed when the defect is fixed.
 | HVIL-9 | `alu.eq`, `mem.store` and `debug.dump` reject composite operands | Accepted by the type checker. Up to 8 bytes the contents are used as a number; above that the address is used, or `mem.store` fails in code generation. | `alu/eq.go`, `mem/store.go`, `debug/dump.go` |
 | HVIL-10 | A path into the empty composite `{}` is an error | Accepted | `types/composite.go` |
 | HVIL-11 | `main` has no parameters | Parameters are accepted and hold unspecified values | `program.go` |
+| HVIL-19 | `mem`, `alu`, `call`, `debug`, `byte`, `ref` and `self` are keywords | They are accepted as names | `token/tokenizer.go` |
+| HVIL-20 | Errors name the expected type first | For arguments of `call.local`, they are swapped | `call/local.go` |
 
 ### Valid programs rejected
 
@@ -50,7 +54,7 @@ An entry should be removed when the defect is fixed.
 
 ## Old assembler
 
-These defects are in `pkg/architecture/virtualmachine/assembly`, which only the HVIL compiler still uses. The assembler in `internal/backend/virtualmachine/assembly` does not have them.
+These defects are in `pkg/architecture/virtualmachine/assembly`, which only the old HVIL compiler still uses. The assembler in `internal/backend/virtualmachine/assembly` does not have them.
 
 | ID | Specified | Actual | Location |
 | --- | --- | --- | --- |
@@ -66,6 +70,5 @@ These defects are in `pkg/architecture/virtualmachine/assembly`, which only the 
 
 | ID | Defect |
 | --- | --- |
-| TEST-1 | The HVIL fixture `complex/linked_list_map` expects `/` as path separator and fails on Windows |
 | TEST-2 | The HVIL tokenizer test expects a `=>` token that is not part of the language |
 | TEST-3 | The tokenizer test in `pkg/hvsl` does not compile, because it imports an internal package of `pkg/hvil` |

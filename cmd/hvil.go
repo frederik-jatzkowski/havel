@@ -8,7 +8,9 @@ func NewHvilCmd() *cobra.Command {
 		Short: "Contains all commands for working with the Havel Intermediate Language (HVIL).",
 	}
 
+	cmd.AddCommand(NewHvilAsmCmd())
 	cmd.AddCommand(NewHvilDumpCmd())
+	cmd.AddCommand(NewHvilInspectCmd())
 	cmd.AddCommand(NewHvilRunCmd())
 
 	return cmd

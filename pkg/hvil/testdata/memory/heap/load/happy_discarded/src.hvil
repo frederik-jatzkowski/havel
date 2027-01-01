@@ -1,0 +1,8 @@
+func main() {
+    block entry {
+        $invalid : ref = 0xffffffffffffffff;
+        mem.load($invalid);
+        $a : 1 byte = 1;
+        debug.dump($a);
+    } return;
+}

@@ -2,7 +2,9 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:4:14 function parameter count mismatch: expected 0, got 1"
+        "position": "4:14",
+        "message": "function parameter count mismatch: expected 1, got 0",
+        "old_compiler": "src.hvil:4:14 function parameter count mismatch: expected 0, got 1"
       }
     ]
   },

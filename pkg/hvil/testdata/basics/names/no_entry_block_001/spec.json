@@ -2,7 +2,8 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:2:1 no entry block defined"
+        "position": "2:1",
+        "message": "no entry block defined"
       }
     ]
   }

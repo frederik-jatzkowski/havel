@@ -2,7 +2,7 @@
 
 Havel assembly is the symbolic form of [bytecode](../../../../pkg/architecture/virtualmachine/SPEC.md). It adds labels to the VM instructions and handles their encoding. The assembler takes a text file or an AST from a compiler, and both get the same checks.
 
-The old HVIL compiler still uses the package `pkg/architecture/virtualmachine/assembly`. Its departures from this document are listed in [DEFECTS.md](../../../../DEFECTS.md).
+The old HVIL compiler in `pkg/hvil` still uses the package `pkg/architecture/virtualmachine/assembly`. Its departures from this document are listed in [DEFECTS.md](../../../../DEFECTS.md).
 
 ## 1. Program
 
@@ -162,7 +162,7 @@ The stack grows towards higher offsets. `sp` points to the start of the current 
 | 8 | `sp` of the caller (8 bytes) |
 | 16 | Arguments, then local storage |
 
-The first two entries of the initial frame are unused.
+A program starts by calling `main.entry` with a frame size of 0. This fills the first two entries of the initial frame, which nothing reads.
 
 ### 7.3 Calling sequence
 

@@ -1,0 +1,8 @@
+declare (
+    y : ref = mem.ptr(x),
+    x : 1 byte
+);
+
+func main() {
+    block entry {} return;
+}

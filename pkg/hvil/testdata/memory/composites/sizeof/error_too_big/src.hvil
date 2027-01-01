@@ -1,0 +1,5 @@
+func main() {
+    block entry {
+        $size : 1 byte = mem.sizeof({ ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref, ref });
+    } return;
+}

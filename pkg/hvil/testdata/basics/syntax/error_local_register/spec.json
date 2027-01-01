@@ -1,0 +1,11 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "8:14",
+        "message": "call.local needs the name of a function",
+        "old_compiler": "src.hvil:8:20: unexpected token \"$\" (expected <ident> \"(\" List[github.com/frederik-jatzkowski/havel/pkg/hvil/program/function/block/instruction.MemoryRead] \")\")"
+      }
+    ]
+  }
+}

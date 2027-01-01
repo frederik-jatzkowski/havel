@@ -1,0 +1,7 @@
+declare (
+    x : 1 byte = mem.sizeof(1 byte)
+);
+
+func main() {
+    block entry {} return;
+}

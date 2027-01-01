@@ -1,0 +1,11 @@
+func main() {
+    declare (
+        x : 8 byte
+    );
+
+    block entry {
+        $base : ref = mem.ptr(x);
+        $i : 4 byte = 0;
+        $field : ref = mem.element_ptr($base, 8 byte, $i);
+    } return;
+}

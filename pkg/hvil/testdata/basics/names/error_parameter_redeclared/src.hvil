@@ -1,0 +1,7 @@
+func main() {
+    block entry {} return;
+}
+
+func f(a : 1 byte, a : 2 byte) {
+    block entry {} return;
+}

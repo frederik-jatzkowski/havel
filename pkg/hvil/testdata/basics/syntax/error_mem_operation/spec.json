@@ -1,0 +1,11 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "7:24",
+        "message": "unknown operation mem.lod",
+        "old_compiler": "src.hvil:7:24: unexpected token \"lod\" (expected Operation)"
+      }
+    ]
+  }
+}

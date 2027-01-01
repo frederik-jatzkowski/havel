@@ -1,0 +1,13 @@
+func main() {
+    declare (
+        iffy : 1 byte
+    );
+
+    block entry {
+        iffy = 1;
+        $returned : 1 byte = alu.move(iffy);
+        $do_return : 1 byte = 2;
+        debug.dump($returned);
+        debug.dump($do_return);
+    } return;
+}

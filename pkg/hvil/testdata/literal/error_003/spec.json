@@ -2,7 +2,8 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:4:23 cannot assign scalar literal 4294967296 to 4 byte: value too big"
+        "position": "4:23",
+        "message": "cannot assign scalar literal 4294967296 to 4 byte: value too big"
       }
     ]
   }

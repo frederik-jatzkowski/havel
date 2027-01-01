@@ -1,0 +1,17 @@
+func main() {
+    declare (
+        items : { { 8 byte, 2 byte }, { 8 byte, 2 byte } }
+    );
+
+    block entry {
+        items[0][1] = 5;
+        items[1][1] = 6;
+        $base : ref = mem.ptr(items);
+        $field : ref = mem.element_ptr($base, { 8 byte, 2 byte }, 1, self[1]);
+        $value : 2 byte = mem.load($field);
+        debug.dump($value);
+        $field_ptr : ref = mem.ptr(items[0][1]);
+        $other : 2 byte = mem.load($field_ptr);
+        debug.dump($other);
+    } return;
+}

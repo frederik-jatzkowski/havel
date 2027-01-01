@@ -2,7 +2,8 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:11:14 function parameter count mismatch: expected 2, got 3"
+        "position": "11:14",
+        "message": "function parameter count mismatch: expected 2, got 3"
       }
     ]
   },

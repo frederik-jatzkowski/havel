@@ -1,0 +1,9 @@
+func main() {
+    declare (
+        x : 4 byte
+    );
+
+    block entry {
+        x[0] = 1;
+    } return;
+}

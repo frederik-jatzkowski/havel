@@ -2,7 +2,9 @@
   "compiler": {
     "errors": [
       {
-        "contains": "unexpected token \"return\" (expected \"}\" Terminator \";\")"
+        "position": "6:6",
+        "message": "unexpected ReturnToken",
+        "old_compiler": "unexpected token \"return\" (expected \"}\" Terminator \";\")"
       }
     ]
   }

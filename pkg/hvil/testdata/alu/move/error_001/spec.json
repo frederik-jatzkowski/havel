@@ -2,7 +2,8 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:4:27 cannot assign 4 byte to 1 byte"
+        "position": "4:27",
+        "message": "cannot assign 4 byte to 1 byte"
       }
     ]
   }

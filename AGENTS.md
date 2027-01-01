@@ -15,11 +15,24 @@ high-level language  ->  HVSL  ->  HVIL  ->  assembly  ->  bytecode VM
 | --- | --- | --- |
 | High-level language | Garbage-collected source language. Its concepts are not designed yet. | - |
 | HVSL | Intermediate level above HVIL. The garbage collector and its pointer traversal code will already be part of this representation. Optimizations that are simpler at this level, probably including function inlining, belong here. | `pkg/hvsl` |
-| HVIL | Low-level, typed, block-based representation with registers and explicit memory | `pkg/hvil` |
+| HVIL | Low-level, typed, block-based representation with registers and explicit memory | `internal/hvil` |
 | Assembly | Symbolic VM instructions with labels | `internal/backend/virtualmachine/assembly` |
 | Bytecode VM | Register machine that runs the result | `pkg/architecture/virtualmachine` |
 
 HVSL is parsed, and its names and types are resolved. Generating HVIL from it is not implemented.
+
+Inside HVIL, a program passes through more representations:
+
+```
+HVIL text -> CST --+
+                   +--> AST -> typed tree -> MIR --> one lowering per backend
+HVSL (later) ------+
+```
+
+- `internal/hvil/frontend`: text to AST. Everything that only concerns the notation is handled here.
+- `internal/hvil/core`: AST to MIR, with all checks. HVSL will use it too.
+- `internal/backend/<target>`: every backend has its own lowering from MIR and imports nothing else from HVIL. HVIL doesn't import any backend.
+- `internal/compiler`: the only place that joins a source language with a target. `hvilvm` compiles HVIL for the bytecode VM.
 
 Other locations:
 
@@ -28,24 +41,26 @@ Other locations:
 - `internal/backend/<target>`: everything that belongs to one target. The bytecode VM is the only target so far.
 - `internal/build`: settings, diagnostics and source spans that all Gosetta pipelines share
 - `internal/hviltest`: runner for the HVIL and assembly test fixtures
-- `pkg/architecture/virtualmachine/assembly`: the old assembler, which only the current HVIL compiler uses. Do not extend it.
+- `pkg/hvil`: the old HVIL compiler. Only HVSL and `havel hvil dump` still use it. Do not extend it or fix its defects.
+- `pkg/architecture/virtualmachine/assembly`: the old assembler, which only the old HVIL compiler uses. Do not extend it.
 
 New code goes into `internal`, because no other module imports Havel.
 
 ## Gosetta
 
-The assembler is built with [Gosetta](https://github.com/frederik-jatzkowski/gosetta). A new HVIL compiler will follow and lower into the AST of the assembler.
+The HVIL compiler and the assembler are built with [Gosetta](https://github.com/frederik-jatzkowski/gosetta).
 
+- Use the skill in `.agents/skills/gosetta`. After updating Gosetta in `go.mod`, update the skill with `go tool gosetta skills install`.
 - Specs are in `spec.go` files with the build tag `gosetta`. Edit these and the helpers, never the generated files.
 - There is no verification with Lean yet, but helpers should stay close to the Go subset of go-lean.
-- To find the pass that breaks a program, use `havel asm inspect`. `--trace` shows what every pass did, with one self-contained line per node. For example, `--trace | grep "@3:"` follows line 3 of the source through all passes. `--step 7` shows the full result of a step, `--step 7 --diff` its changes, and `--serve` a web page. Every new compiler gets such a command.
+- To find the pass that breaks a program, use `havel hvil inspect` or `havel asm inspect`. `--trace` shows what every pass did, with one self-contained line per node. For example, `--trace | grep "@3:"` follows line 3 of the source through all passes. `--step 7` shows the full result of a step, `--step 7 --diff` its changes, and `--serve` a web page. Every new compiler gets such a command.
 - If Gosetta cannot express something cleanly, propose a change to Gosetta instead of building a workaround.
 - To change Gosetta or go-lean together with Havel, clone all three repositories into one directory with a `go.work` file that lists them.
 
 ## Current direction
 
 1. Consolidate and streamline the existing code.
-2. Rewrite the pipeline with [Gosetta](https://github.com/frederik-jatzkowski/gosetta), the author's tool suite for generating compilers from typed Go specifications. The assembler is done, and HVIL is next.
+2. Rewrite the pipeline with [Gosetta](https://github.com/frederik-jatzkowski/gosetta), the author's tool suite for generating compilers from typed Go specifications. The assembler and HVIL are done.
 3. Continue with HVSL, then work towards the front end.
 
 Do not start on a later step unless asked.
@@ -72,14 +87,16 @@ go test ./...
 go run . asm run <file.hasm>       # assemble and execute a program
 go run . asm inspect <file.hasm>   # list the passes of the assembler and their results
 go run . hvil run <file.hvil>      # compile and execute a program
-go run . hvil dump <directory>     # write <file>.ast.json next to each .hvil file
+go run . hvil asm <file.hvil>      # print the assembly of a program
+go run . hvil inspect <file.hvil>  # list the passes of the HVIL compiler and their results
+go run . hvil dump <directory>     # write <file>.ast.json next to each .hvil file (old compiler)
 ```
 
 Some tests are known to fail. They are listed in `DEFECTS.md`, except for the HVSL compiler tests, which fail because HVIL generation is missing.
 
 ### HVIL fixtures
 
-Each directory in `pkg/hvil/testdata` with a `src.hvil` file is a test. Its `spec.json` lists the expected compiler errors, output lines and runtime errors. Names start with `happy_` or `error_` followed by a number, except for complete programs and a few named cases. Add fixtures for every change in behavior. See the [guidelines for `alu` operations](pkg/hvil/testdata/alu/README.md).
+Each directory in `pkg/hvil/testdata` with a `src.hvil` file is a test. Both HVIL compilers run it. Its `spec.json` lists the output lines and the expected errors. A compiler error consists of a `position` and a `message`, which must match exactly. If the old compiler words the error differently, `old_compiler` contains a part of its text. Names start with `happy_` or `error_`, followed by a number or a short description, except for complete programs. Add fixtures for every change in behavior. See the [guidelines for `alu` operations](pkg/hvil/testdata/alu/README.md).
 
 ### Assembly fixtures
 

@@ -1,0 +1,4 @@
+func main() {
+    block entry {} return;
+}
+// no line break after this

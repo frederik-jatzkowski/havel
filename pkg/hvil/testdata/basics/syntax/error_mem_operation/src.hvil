@@ -1,0 +1,9 @@
+func main() {
+    declare (
+        x : ref
+    );
+
+    block entry {
+        $a : ref = mem.lod(x);
+    } return;
+}

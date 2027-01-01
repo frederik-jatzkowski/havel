@@ -2,7 +2,9 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:5:20: unexpected token \"$\" (expected \"(\" MemoryRead \")\")"
+        "position": "5:20",
+        "message": "unexpected DollarToken",
+        "old_compiler": "src.hvil:5:20: unexpected token \"$\" (expected \"(\" MemoryRead \")\")"
       }
     ]
   }

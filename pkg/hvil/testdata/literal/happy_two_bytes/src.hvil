@@ -1,0 +1,8 @@
+func main() {
+    block entry {
+        $a : 2 byte = 513;
+        debug.dump($a);
+        $b : 2 byte = 0xffff;
+        debug.dump($b);
+    } return;
+}

@@ -2,7 +2,9 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:4:14 function 'invalid' not found"
+        "position": "4:14",
+        "message": "unresolved name \"invalid\"",
+        "old_compiler": "src.hvil:4:14 function 'invalid' not found"
       }
     ]
   },

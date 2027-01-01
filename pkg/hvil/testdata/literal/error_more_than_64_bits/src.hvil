@@ -1,0 +1,5 @@
+func main() {
+    block entry {
+        $a : 8 byte = 18446744073709551616;
+    } return;
+}

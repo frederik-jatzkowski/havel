@@ -1,0 +1,9 @@
+func main() {
+    declare (
+        x : ref
+    );
+
+    block entry {
+        mem.free.x(x);
+    } return;
+}

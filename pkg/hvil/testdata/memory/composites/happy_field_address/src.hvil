@@ -1,0 +1,13 @@
+func main() {
+    declare (
+        pair : { 8 byte, 2 byte }
+    );
+
+    block entry {
+        pair[0] = 1;
+        pair[1] = 2;
+        $second : ref = mem.ptr(pair[1]);
+        $value : 2 byte = mem.load($second);
+        debug.dump($value);
+    } return;
+}

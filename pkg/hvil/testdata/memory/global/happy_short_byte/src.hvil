@@ -1,0 +1,11 @@
+declare (
+    x : byte = 1,
+    y : 2 byte = 513
+);
+
+func main() {
+    block entry {
+        debug.dump(x);
+        debug.dump(y);
+    } return;
+}

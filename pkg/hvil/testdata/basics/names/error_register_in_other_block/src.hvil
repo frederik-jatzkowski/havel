@@ -1,0 +1,9 @@
+func main() {
+    block entry {
+        $a : 1 byte = 1;
+    } goto next;
+
+    block next {
+        debug.dump($a);
+    } return;
+}

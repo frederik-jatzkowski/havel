@@ -1,0 +1,81 @@
+declare (
+    total : 8 byte
+);
+
+func main() {
+    block entry {
+        $r0 : 2 byte = 300;
+        $r1 : 2 byte = 301;
+        $r2 : 2 byte = 302;
+        $r3 : 2 byte = 303;
+        $r4 : 2 byte = 304;
+        $r5 : 2 byte = 305;
+        $r6 : 2 byte = 306;
+        $r7 : 2 byte = 307;
+        $r8 : 2 byte = 308;
+        $r9 : 2 byte = 309;
+        $r10 : 2 byte = 310;
+        $r11 : 2 byte = 311;
+        $r12 : 2 byte = 312;
+        $r13 : 2 byte = 313;
+        $r14 : 2 byte = 314;
+        $r15 : 2 byte = 315;
+        $r16 : 2 byte = 316;
+        $r17 : 2 byte = 317;
+        $r18 : 2 byte = 318;
+        $r19 : 2 byte = 319;
+        call.local.overwrite();
+        debug.dump($r0);
+        debug.dump($r1);
+        debug.dump($r2);
+        debug.dump($r3);
+        debug.dump($r4);
+        debug.dump($r5);
+        debug.dump($r6);
+        debug.dump($r7);
+        debug.dump($r8);
+        debug.dump($r9);
+        debug.dump($r10);
+        debug.dump($r11);
+        debug.dump($r12);
+        debug.dump($r13);
+        debug.dump($r14);
+        debug.dump($r15);
+        debug.dump($r16);
+        debug.dump($r17);
+        debug.dump($r18);
+        debug.dump($r19);
+        call.local.overwrite();
+        debug.dump($r0);
+        debug.dump($r19);
+    } return;
+}
+
+func overwrite() {
+    block entry {
+        $x0 : 8 byte = 0xffffffffffffffff;
+        $x1 : 8 byte = 0xffffffffffffffff;
+        $x2 : 8 byte = 0xffffffffffffffff;
+        $x3 : 8 byte = 0xffffffffffffffff;
+        $x4 : 8 byte = 0xffffffffffffffff;
+        $x5 : 8 byte = 0xffffffffffffffff;
+        $x6 : 8 byte = 0xffffffffffffffff;
+        $x7 : 8 byte = 0xffffffffffffffff;
+        $x8 : 8 byte = 0xffffffffffffffff;
+        $x9 : 8 byte = 0xffffffffffffffff;
+        $x10 : 8 byte = 0xffffffffffffffff;
+        $x11 : 8 byte = 0xffffffffffffffff;
+        total = alu.move($x0);
+        total = alu.move($x1);
+        total = alu.move($x2);
+        total = alu.move($x3);
+        total = alu.move($x4);
+        total = alu.move($x5);
+        total = alu.move($x6);
+        total = alu.move($x7);
+        total = alu.move($x8);
+        total = alu.move($x9);
+        total = alu.move($x10);
+        total = alu.move($x11);
+    } return;
+}

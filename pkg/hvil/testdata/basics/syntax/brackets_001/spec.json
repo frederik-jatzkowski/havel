@@ -2,7 +2,9 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:7:1: unexpected token \"<EOF>\" (expected \"}\")"
+        "position": "7:1",
+        "message": "unexpected end of input",
+        "old_compiler": "src.hvil:7:1: unexpected token \"<EOF>\" (expected \"}\")"
       }
     ]
   }

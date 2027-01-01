@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -21,102 +22,216 @@ import (
 
 type Compile func(path string, source []byte) (*bytecode.P, error)
 
+// compilerError is an expected error. Either Contains is set, or Position and Message.
+type compilerError struct {
+	Contains string `json:"contains"`
+	Position string `json:"position"`
+	Message  string `json:"message"`
+	// OldCompiler is what the old HVIL compiler reports instead.
+	OldCompiler string `json:"old_compiler"`
+}
+
+type runtimeError struct {
+	Contains string `json:"contains"`
+}
+
+type expectation struct {
+	Compiler struct {
+		Errors []compilerError `json:"errors"`
+	} `json:"compiler"`
+	Execution struct {
+		StdoutLines []string       `json:"stdout_lines"`
+		Errors      []runtimeError `json:"errors"`
+	} `json:"execution"`
+}
+
 // Run tests each directory below root that contains the given source file.
 func Run(t *testing.T, root, file string, compile Compile) {
 	t.Helper()
-	type ExpectedError struct {
-		Contains string `json:"contains"`
-	}
-	type ExpectedOutput struct {
-		Compiler struct {
-			Errors []ExpectedError `json:"errors"`
-		} `json:"compiler"`
-		Execution struct {
-			StdoutLines []string        `json:"stdout_lines"`
-			Errors      []ExpectedError `json:"errors"`
-		} `json:"execution"`
-	}
 
-	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
-		if err != nil {
-			return err
-		}
-		if !d.IsDir() {
-			return nil
-		}
-
-		srcPath := filepath.Join(path, file)
-		src, err := os.ReadFile(srcPath)
-		if err != nil {
-			if errors.Is(err, os.ErrNotExist) {
-				return nil
-			}
-
-			return err
-		}
-
-		t.Run(path, func(t *testing.T) {
+	for _, directory := range Directories(t, root, file) {
+		t.Run(directory, func(t *testing.T) {
 			t.Parallel()
 
-			require.NotPanics(t, func() {
-				expectedErrsData, err := os.ReadFile(filepath.Join(path, "spec.json"))
-				require.NoError(t, err)
-
-				var expectedOutput ExpectedOutput
-
-				err = json.Unmarshal(expectedErrsData, &expectedOutput)
-				require.NoError(t, err)
-
-				t.Log("Source:\n" + string(src))
-
-				byteCode, err := compile(srcPath, src)
-
-				for _, expectedErr := range expectedOutput.Compiler.Errors {
-					assert.ErrorContains(t, err, expectedErr.Contains)
-				}
-
-				if len(expectedOutput.Compiler.Errors) == 0 && err != nil {
-					t.Error("unexpected compiler error")
-				}
-
-				if err != nil {
-					t.Logf("found errors:\n%s", err)
-					return
-				}
-
-				t.Log("Bytecode:\n" + byteCode.String())
-
-				stdout := bytes.NewBuffer(nil)
-				vm := virtualmachine.New(1024*1024, bytes.NewBuffer(nil), stdout, io.Discard)
-
-				err = vm.Execute(byteCode)
-
-				if len(expectedOutput.Execution.Errors) == 0 && err != nil {
-					require.NoError(t, err)
-				}
-
-				if len(expectedOutput.Execution.Errors) > 0 && err == nil {
-					require.Error(t, err)
-				}
-
-				for _, expectedErr := range expectedOutput.Execution.Errors {
-					assert.ErrorContains(t, err, expectedErr.Contains)
-				}
-
-				actualLines := strings.Split(stdout.String(), "\n")
-				for i, expectedLine := range expectedOutput.Execution.StdoutLines {
-					if i > len(actualLines)-1 {
-						t.Errorf("expected %d lines but got %d", len(expectedOutput.Execution.StdoutLines), len(actualLines))
-						continue
-					}
-
-					assert.Contains(t, actualLines[i], expectedLine)
-				}
-			})
+			for _, problem := range check(t, filepath.Join(root, directory), file, compile, compilerError.reportedBy) {
+				t.Error(problem)
+			}
 		})
+	}
+}
 
-		return nil
-	})
+// RunOld is Run for the old HVIL compiler. The known failures must fail, so that the list stays correct.
+func RunOld(t *testing.T, root, file string, knownFailures []string, compile Compile) {
+	t.Helper()
 
+	directories := Directories(t, root, file)
+	for _, directory := range knownFailures {
+		require.Contains(t, directories, directory, "a known failure does not exist")
+	}
+
+	for _, directory := range directories {
+		t.Run(directory, func(t *testing.T) {
+			t.Parallel()
+
+			problems := check(t, filepath.Join(root, directory), file, compile, compilerError.reportedByOld)
+			if slices.Contains(knownFailures, directory) {
+				assert.NotEmpty(t, problems, "the fixture passes and is no longer a known failure")
+
+				return
+			}
+
+			for _, problem := range problems {
+				t.Error(problem)
+			}
+		})
+	}
+}
+
+// Directories returns the directories below root that contain the file. Their paths are relative and use slashes.
+func Directories(t *testing.T, root, file string) []string {
+	t.Helper()
+
+	var directories []string
+
+	require.NoError(t, filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() || entry.Name() != file {
+			return err
+		}
+
+		directory, err := filepath.Rel(root, filepath.Dir(path))
+		directories = append(directories, filepath.ToSlash(directory))
+
+		return err
+	}))
+	require.NotEmpty(t, directories)
+
+	return directories
+}
+
+// reportedBy reports whether an error has the form "file:line:column: stage: message" with the expected parts.
+func (e compilerError) reportedBy(file string, err error) bool {
+	if e.Contains != "" {
+		return strings.Contains(err.Error(), e.Contains)
+	}
+
+	_, rest, found := strings.Cut(err.Error(), file+":"+e.Position+": ")
+	_, message, hasStage := strings.Cut(rest, ": ")
+
+	return found && hasStage && message == e.Message
+}
+
+func (e compilerError) reportedByOld(file string, err error) bool {
+	if e.OldCompiler != "" {
+		return strings.Contains(err.Error(), e.OldCompiler)
+	}
+
+	return strings.Contains(err.Error(), file+":"+e.Position+" "+e.Message)
+}
+
+// check compiles and runs a program and returns everything that differs from its expectation.
+func check(
+	t *testing.T,
+	directory, file string,
+	compile Compile,
+	reported func(compilerError, string, error) bool,
+) (problems []string) {
+	t.Helper()
+
+	path := filepath.Join(directory, file)
+	source, err := os.ReadFile(path)
 	require.NoError(t, err)
+	data, err := os.ReadFile(filepath.Join(directory, "spec.json"))
+	require.NoError(t, err)
+
+	var expected expectation
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	require.NoError(t, decoder.Decode(&expected))
+
+	defer func() {
+		if cause := recover(); cause != nil {
+			problems = append(problems, "panic: "+strings.TrimSpace(toString(cause)))
+		}
+	}()
+
+	byteCode, err := compile(path, source)
+
+	if len(expected.Compiler.Errors) > 0 && err == nil {
+		return []string{"expected a compiler error"}
+	}
+
+	if len(expected.Compiler.Errors) == 0 && err != nil {
+		return []string{"unexpected compiler error: " + err.Error()}
+	}
+
+	if err != nil {
+		for _, want := range expected.Compiler.Errors {
+			if !reported(want, file, err) {
+				problems = append(problems, "expected compiler error "+toString(want)+" but got: "+err.Error())
+			}
+		}
+
+		return problems
+	}
+
+	stdout := &bytes.Buffer{}
+	err = virtualmachine.New(1024*1024, &bytes.Buffer{}, stdout, io.Discard).Execute(byteCode)
+
+	return append(checkError(expected.Execution.Errors, err), checkOutput(expected, stdout.String())...)
+}
+
+func checkError(expected []runtimeError, err error) []string {
+	if len(expected) == 0 && err != nil {
+		return []string{"unexpected runtime error: " + err.Error()}
+	}
+
+	if len(expected) > 0 && err == nil {
+		return []string{"expected a runtime error"}
+	}
+
+	var problems []string
+
+	for _, want := range expected {
+		if !strings.Contains(err.Error(), want.Contains) {
+			problems = append(problems, "expected runtime error "+want.Contains+" but got: "+err.Error())
+		}
+	}
+
+	return problems
+}
+
+// checkOutput compares the output line by line. After a runtime error, the output ends with the report of the VM.
+func checkOutput(expected expectation, output string) []string {
+	lines, want := strings.Split(strings.TrimSuffix(output, "\n"), "\n"), expected.Execution.StdoutLines
+	if output == "" {
+		lines = nil
+	}
+
+	if len(lines) < len(want) || len(lines) > len(want) && len(expected.Execution.Errors) == 0 {
+		return []string{"expected output " + toString(want) + " but got " + toString(lines)}
+	}
+
+	var problems []string
+
+	for i, line := range want {
+		if !strings.HasSuffix(lines[i], line) {
+			problems = append(problems, "expected line "+toString(line)+" but got "+toString(lines[i]))
+		}
+	}
+
+	return problems
+}
+
+func toString(value any) string {
+	if err, ok := value.(error); ok {
+		return err.Error()
+	}
+
+	text, err := json.Marshal(value)
+	if err != nil {
+		return errors.Join(errors.New("cannot show value"), err).Error()
+	}
+
+	return string(text)
 }

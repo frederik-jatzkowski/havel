@@ -1,0 +1,20 @@
+declare (
+    calls : 1 byte = 0,
+    limit : 1 byte = 2
+);
+
+func main() {
+    block entry {
+        $ready : 1 byte = alu.eq(calls, limit);
+        $one : 1 byte = 1;
+        calls = alu.add_u(calls, $one);
+        debug.dump(calls);
+    } if $ready then done else again;
+
+    block again {
+        call.local.main();
+        debug.dump(calls);
+    } return;
+
+    block done {} return;
+}

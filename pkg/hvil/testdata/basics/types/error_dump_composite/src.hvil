@@ -1,0 +1,9 @@
+func main() {
+    declare (
+        c : { 1 byte }
+    );
+
+    block entry {
+        debug.dump(c);
+    } return;
+}

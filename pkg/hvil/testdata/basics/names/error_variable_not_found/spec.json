@@ -1,0 +1,11 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "3:20",
+        "message": "unresolved name \"x\"",
+        "old_compiler": "src.hvil:3:20 variable 'x' not found"
+      }
+    ]
+  }
+}

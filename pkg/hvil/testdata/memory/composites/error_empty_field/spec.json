@@ -1,0 +1,10 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "7:9",
+        "message": "{} has no field 0"
+      }
+    ]
+  }
+}

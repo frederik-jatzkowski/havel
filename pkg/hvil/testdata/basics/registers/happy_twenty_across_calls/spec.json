@@ -1,0 +1,31 @@
+{
+  "compiler": {
+    "errors": []
+  },
+  "execution": {
+    "stdout_lines": [
+      "src.hvil:28:15 register content: 300",
+      "src.hvil:29:15 register content: 301",
+      "src.hvil:30:15 register content: 302",
+      "src.hvil:31:15 register content: 303",
+      "src.hvil:32:15 register content: 304",
+      "src.hvil:33:15 register content: 305",
+      "src.hvil:34:15 register content: 306",
+      "src.hvil:35:15 register content: 307",
+      "src.hvil:36:15 register content: 308",
+      "src.hvil:37:15 register content: 309",
+      "src.hvil:38:15 register content: 310",
+      "src.hvil:39:15 register content: 311",
+      "src.hvil:40:15 register content: 312",
+      "src.hvil:41:15 register content: 313",
+      "src.hvil:42:15 register content: 314",
+      "src.hvil:43:15 register content: 315",
+      "src.hvil:44:15 register content: 316",
+      "src.hvil:45:15 register content: 317",
+      "src.hvil:46:15 register content: 318",
+      "src.hvil:47:15 register content: 319",
+      "src.hvil:49:15 register content: 300",
+      "src.hvil:50:15 register content: 319"
+    ]
+  }
+}

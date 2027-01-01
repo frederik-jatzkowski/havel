@@ -1,0 +1,10 @@
+func main() {
+    declare (
+        x : ref
+    );
+
+    block entry {
+        $f : func() = call.ptr(main);
+        call.local.$f();
+    } return;
+}

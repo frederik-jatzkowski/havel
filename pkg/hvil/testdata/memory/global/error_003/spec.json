@@ -2,7 +2,9 @@
   "compiler": {
     "errors": [
       {
-        "contains": "src.hvil:6:25 1 byte is not a ref type"
+        "position": "6:29",
+        "message": "1 byte is not a ref type",
+        "old_compiler": "src.hvil:6:25 1 byte is not a ref type"
       }
     ]
   }

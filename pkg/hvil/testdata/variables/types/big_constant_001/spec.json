@@ -2,7 +2,9 @@
   "compiler": {
     "errors": [
       {
-        "contains": "cannot assign scalar literal 4294967296 to 4 byte: value too big"
+        "position": "8:13",
+        "message": "cannot assign scalar literal 4294967296 to 4 byte: value too big",
+        "old_compiler": "cannot assign scalar literal 4294967296 to 4 byte: value too big"
       }
     ]
   }

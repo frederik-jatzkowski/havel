@@ -1,0 +1,10 @@
+{
+  "compiler": {
+    "errors": [
+      {
+        "position": "3:30",
+        "message": "cannot assign size 264 to 1 byte: value too big"
+      }
+    ]
+  }
+}
